@@ -1,0 +1,34 @@
+{
+  "name": "aegis-sec-skills",
+  "metadata": {
+    "description": "AegisSec: 19 modular cybersecurity, OWASP ZAP DAST, and novel vulnerability research skills + 2 read-only verifier/critic agents"
+  },
+  "plugins": [
+    {
+      "name": "aegis-sec-skills",
+      "source": "./",
+      "description": "Modular cybersecurity audit harness, OWASP Top 10:2025, OWASP ZAP DAST, CVE reachability, and novel bug discovery suite",
+      "skills": [
+        "./skills/security-start",
+        "./skills/security-recon-coverage",
+        "./skills/security-audit-harness",
+        "./skills/finding-verification-triage",
+        "./skills/owasp-web-audit",
+        "./skills/owasp-api-graphql-audit",
+        "./skills/web-protocol-auth-audit",
+        "./skills/client-side-mobile-ipc-audit",
+        "./skills/business-logic-race-testing",
+        "./skills/zap-baseline-passive",
+        "./skills/zap-api-dast",
+        "./skills/zap-automation-auth",
+        "./skills/zap-active-daemon-triage",
+        "./skills/novel-vuln-and-cve-research",
+        "./skills/ai-llm-mcp-security",
+        "./skills/cloud-containers-cicd-audit",
+        "./skills/secrets-deps-scanner-pipeline",
+        "./skills/native-memory-protocols-dos",
+        "./skills/blue-team-dfir-cti-purple"
+      ]
+    }
+  ]
+}

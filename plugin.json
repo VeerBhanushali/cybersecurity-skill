@@ -1,0 +1,15 @@
+{
+  "name": "cybersecurity-skill",
+  "version": "2.0.0",
+  "description": "AegisSec Skills: Unified 19-skill Cybersecurity Audit, OWASP ZAP DAST, Emerging CVE Reachability, and Novel Bug Research suite for Antigravity, Claude Code, Cursor, Codex, and agentskills.io.",
+  "author": {
+    "name": "Veer Bhanushali",
+    "url": "https://github.com/VeerBhanushali"
+  },
+  "homepage": "https://github.com/VeerBhanushali/cybersecurity-skill",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/VeerBhanushali/cybersecurity-skill.git"
+  },
+  "license": "MIT"
+}

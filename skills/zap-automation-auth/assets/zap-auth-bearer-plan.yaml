@@ -1,0 +1,63 @@
+env:
+  contexts:
+    - name: "authenticated-context"
+      urls:
+        - "https://staging.example.com"
+      includePaths:
+        - "https://staging\\.example\\.com.*"
+      excludePaths:
+        - "https://staging\\.example\\.com/logout.*"
+        - "https://staging\\.example\\.com/api/auth/logout.*"
+      authentication:
+        method: "json"
+        parameters:
+          loginPageUrl: "https://staging.example.com/api/login"
+          loginRequestUrl: "https://staging.example.com/api/login"
+          loginRequestBody: '{"email":"{%username%}","password":"{%password%}"}'
+        verification:
+          method: "autodetect"
+      sessionManagement:
+        method: "headers"
+        parameters:
+          Authorization: "Bearer {%json:access_token%}"
+      users:
+        - name: "test-user"
+          credentials:
+            username: "${ZAP_USERNAME}"
+            password: "${ZAP_PASSWORD}"
+  parameters:
+    failOnError: true
+    failOnWarning: false
+    continueOnFailure: true
+    progressToStdout: true
+  vars: {}
+jobs:
+  - type: "passiveScan-config"
+    parameters:
+      maxAlertsPerRule: 10
+      scanOnlyInScope: true
+  - type: "requestor"
+    parameters:
+      user: "test-user"
+    requests:
+      - url: "https://staging.example.com/api/me"
+        responseCode: 200
+    tests:
+      - type: "stats"
+        statistic: "stats.auth.state.loggedin"
+        operator: ">="
+        value: 1
+        onFail: "ERROR"
+  - type: "spider"
+    parameters:
+      context: "authenticated-context"
+      user: "test-user"
+      maxDuration: 2
+  - type: "passiveScan-wait"
+    parameters:
+      maxDuration: 5
+  - type: "report"
+    parameters:
+      template: "traditional-json"
+      reportDir: "/zap/wrk"
+      reportFile: "zap-auth-report.json"

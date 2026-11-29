@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Node / JS
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Security scan & audit outputs (never commit raw targets or reports)
+.security/out/
+zap-report.*
+zap-api-report.*
+zap-auth-report.*
+zap-*.json
+zap-*.html
+zap-*.xml
+zap-*.md
+*.sarif
+findings.json
+coverage-ledger.json
+hardening-notes.md
+architecture.md
+run-metadata.json
+
+# Secrets & local configs (never commit credentials)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.context
+secrets.*
+
+# Media / temporary build files
+*.tmp
+*.log
+.DS_Store
+Thumbs.db

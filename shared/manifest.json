@@ -1,0 +1,56 @@
+{
+  "findings.schema.json": {
+    "target_subdir": "references",
+    "skills": [
+      "finding-verification-triage"
+    ]
+  },
+  "coverage-ledger.schema.json": {
+    "target_subdir": "references",
+    "skills": [
+      "security-recon-coverage"
+    ]
+  },
+  "validate_findings.py": {
+    "target_subdir": "scripts",
+    "skills": [
+      "finding-verification-triage",
+      "owasp-web-audit",
+      "zap-active-daemon-triage"
+    ]
+  },
+  "findings_to_sarif.py": {
+    "target_subdir": "scripts",
+    "skills": [
+      "finding-verification-triage",
+      "owasp-web-audit",
+      "zap-active-daemon-triage"
+    ]
+  },
+  "validate_coverage.py": {
+    "target_subdir": "scripts",
+    "skills": [
+      "security-recon-coverage",
+      "security-audit-harness"
+    ]
+  },
+  "audit_extensions.py": {
+    "target_subdir": "scripts",
+    "skills": [
+      "ai-llm-mcp-security"
+    ]
+  },
+  "zap_plan_generator.py": {
+    "target_subdir": "scripts",
+    "skills": [
+      "zap-api-dast",
+      "zap-automation-auth"
+    ]
+  },
+  "zap_to_findings.py": {
+    "target_subdir": "scripts",
+    "skills": [
+      "zap-active-daemon-triage"
+    ]
+  }
+}

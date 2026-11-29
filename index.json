@@ -1,0 +1,225 @@
+{
+  "name": "cybersecurity-skill",
+  "brand": "AegisSec Skills",
+  "repository": "https://github.com/VeerBhanushali/cybersecurity-skill",
+  "standard": "agentskills.io",
+  "platforms": [
+    "Antigravity",
+    "Claude Code",
+    "Cursor",
+    "OpenAI Codex CLI",
+    "GitHub Copilot",
+    "Gemini CLI"
+  ],
+  "skill_count": 19,
+  "skills": [
+    {
+      "name": "ai-llm-mcp-security",
+      "path": "skills/ai-llm-mcp-security/SKILL.md",
+      "description": "Audit AI/LLM applications (direct/indirect prompt injection, RAG cross-tenant context bleed, persistent memory poisoning, confused-deputy tool execution, action-confirmation binding, insecure output rendering) AND AI coding agent supply chains (skills, plugins, CLAUDE.md/AGENTS.md, hooks, MCP tool poisoning/rug pulls, invisible Unicode). Use when asked to 'audit LLM/RAG security,' 'test prompt injection boundaries,' 'check MCP server trust,' or 'scan skills/hooks/AGENTS.md for malicious instructions.' Do not use for non-AI web CRUD audits \u2014 use owasp-web-audit.",
+      "references": [
+        "skills/ai-llm-mcp-security/references/agent-supply-chain-checks.md",
+        "skills/ai-llm-mcp-security/references/llm-rag-tool-binding.md"
+      ],
+      "scripts": [
+        "skills/ai-llm-mcp-security/scripts/audit_extensions.py"
+      ]
+    },
+    {
+      "name": "blue-team-dfir-cti-purple",
+      "path": "skills/blue-team-dfir-cti-purple/SKILL.md",
+      "description": "Defensive operations, incident response (NIST SP 800-61 / PICERL), static malware/log/disk triage, SIEM Sigma and YARA detection engineering, hypothesis-driven threat hunting (PEAK), CTI/STIX 2.1 IOC handling, purple-team ATT&CK emulation coverage, and governance mapping (MITRE ATT&CK v19.1, NIST CSF 2.0, D3FEND, ATLAS, AI RMF, MITRE F3 v1.1, SOC 2/ISO/HIPAA/PCI). Use when asked for 'incident response playbook,' 'SIEM/Sigma/YARA rules,' 'threat hunting,' 'DFIR/malware/log triage,' 'STIX/IOC extraction,' or 'MITRE ATT&CK/NIST CSF/compliance mapping.' Do not use for source-code app audits \u2014 use owasp-web-audit.",
+      "references": [
+        "skills/blue-team-dfir-cti-purple/references/ir-dfir-and-detection.md",
+        "skills/blue-team-dfir-cti-purple/references/six-frameworks-and-grc.md"
+      ],
+      "scripts": []
+    },
+    {
+      "name": "business-logic-race-testing",
+      "path": "skills/business-logic-race-testing/SKILL.md",
+      "description": "Invariant-first business logic and concurrency race vulnerability testing \u2014 modeling conservation of value, uniqueness, monotonicity, and exclusivity; Actor x Action x Resource matrices; state-machine step skipping/reordering/replay; float/currency rounding arbitrage; and HTTP/2 single-packet / TOCTOU race proofs. Use when asked for 'business logic testing,' 'race condition,' 'double spend,' 'TOCTOU,' 'coupon reuse,' 'idempotency bypass,' 'workflow step skipping,' or 'negative/rounding arbitrage.' Do not use for syntax-only SQLi/XSS checks \u2014 use owasp-web-audit.",
+      "references": [
+        "skills/business-logic-race-testing/references/concurrency-and-races.md",
+        "skills/business-logic-race-testing/references/invariants-and-state-machines.md"
+      ],
+      "scripts": []
+    },
+    {
+      "name": "client-side-mobile-ipc-audit",
+      "path": "skills/client-side-mobile-ipc-audit/SKILL.md",
+      "description": "Audit browser/SPA client-side surfaces (DOM XSS, postMessage/origin trust, prototype pollution, browser extensions, WebSockets, UI redress) and desktop/mobile/local-IPC targets (OWASP MASVS Android/iOS, deep links, WebView JS bridges, exported intents, Electron/Tauri, local Unix/XPC/D-Bus daemons). Use when asked to review 'DOM XSS,' 'postMessage,' 'prototype pollution,' 'browser extension security,' 'Android APK / iOS MASVS,' 'WebView bridge,' 'deep links,' 'Electron security,' or 'local IPC privilege escalation.' Do not use for backend REST/SQL reviews \u2014 use owasp-web-audit.",
+      "references": [
+        "skills/client-side-mobile-ipc-audit/references/browser-dom-and-messaging.md",
+        "skills/client-side-mobile-ipc-audit/references/mobile-masvs-and-local-ipc.md"
+      ],
+      "scripts": []
+    },
+    {
+      "name": "cloud-containers-cicd-audit",
+      "path": "skills/cloud-containers-cicd-audit/SKILL.md",
+      "description": "Audit cloud infrastructure (AWS/GCP/Azure IAM, Terraform/IaC, Vercel/Netlify/Render/Fly PaaS deploy drift, Supabase/Postgres RLS), Dockerfiles and Kubernetes manifests (RBAC, PodSecurity, NetworkPolicy), and CI/CD pipelines (GitHub Actions pull_request_target pwn requests, expression injection, SHA pinning, OIDC trust). Use when asked to 'audit cloud/Terraform/IAM,' 'review Dockerfile or Kubernetes security,' 'check Supabase RLS,' or 'audit GitHub Actions / CI/CD workflows.' Do not use for application-layer SQLi/XSS \u2014 use owasp-web-audit.",
+      "references": [
+        "skills/cloud-containers-cicd-audit/references/cicd-actions-security.md",
+        "skills/cloud-containers-cicd-audit/references/cloud-paas-k8s-rls.md"
+      ],
+      "scripts": []
+    },
+    {
+      "name": "finding-verification-triage",
+      "path": "skills/finding-verification-triage/SKILL.md",
+      "description": "Phases 3-6 adversarial candidate verification, false-positive refutation, contextual severity calibration (overall <= impact), 3-verdict findings.json validation, SARIF 2.1.0 export, and ticket-ready triage dispositions. Use when asked to 'verify these findings,' 'triage this vulnerability,' 'is this a false positive,' 'calibrate CVSS/severity,' 'validate findings.json,' 'export SARIF,' or 'produce the final security audit report.' Do not use to run initial vulnerability scans \u2014 use secrets-deps-scanner-pipeline or zap-baseline-passive.",
+      "references": [
+        "skills/finding-verification-triage/references/findings.schema.json",
+        "skills/finding-verification-triage/references/refutation-and-rationalizations.md",
+        "skills/finding-verification-triage/references/severity-and-dispositions.md"
+      ],
+      "scripts": [
+        "skills/finding-verification-triage/scripts/findings_to_sarif.py",
+        "skills/finding-verification-triage/scripts/validate_findings.py"
+      ]
+    },
+    {
+      "name": "native-memory-protocols-dos",
+      "path": "skills/native-memory-protocols-dos/SKILL.md",
+      "description": "Audit C/C++/Rust memory safety and FFI boundaries (OOB writes, integer overflow into allocation sizes, UAF, format strings, Rust unsafe soundness), write libFuzzer/cargo-fuzz/Go/Hypothesis fuzz harnesses, and review custom RPC/Protobuf/queue protocols, resource exhaustion/DoS, and multi-tenant data isolation/deletion lifecycles. Use when asked to review 'C/C++/Rust memory safety,' 'Rust unsafe/FFI,' 'fuzzing harness,' 'gRPC/Protobuf/webhook queue security,' 'ReDoS/OOM availability,' or 'multi-tenant cache/export/deletion isolation.' Do not use for web XSS/SQLi \u2014 use owasp-web-audit.",
+      "references": [
+        "skills/native-memory-protocols-dos/references/memory-safety-and-fuzzing.md",
+        "skills/native-memory-protocols-dos/references/protocols-dos-and-data-lifecycle.md"
+      ],
+      "scripts": []
+    },
+    {
+      "name": "novel-vuln-and-cve-research",
+      "path": "skills/novel-vuln-and-cve-research/SKILL.md",
+      "description": "Defensive zero-day vulnerability research and emerging CVE hunting skill: discover newly published CVEs across NVD/OSV/GHSA/CISA KEV/EPSS with call-graph reachability analysis, AND uncover previously unknown bugs in authorized codebases via parser-differential hunting, invariant mining, custom Semgrep/CodeQL variant-analysis sweeps, and sandboxed fuzzing harnesses. Use when asked to 'find new CVEs,' 'check latest CVEs,' 'hunt unknown or zero-day bugs,' 'run variant analysis,' or 'build a fuzz harness for novel bugs.' Do not use for standard OWASP CRUD checklists \u2014 use owasp-web-audit.",
+      "references": [
+        "skills/novel-vuln-and-cve-research/references/cve-hunting-and-reachability.md",
+        "skills/novel-vuln-and-cve-research/references/novel-bug-discovery-and-variants.md"
+      ],
+      "scripts": []
+    },
+    {
+      "name": "owasp-api-graphql-audit",
+      "path": "skills/owasp-api-graphql-audit/SKILL.md",
+      "description": "Endpoint-by-endpoint API security audit against OWASP API Security Top 10 (2023) for REST, GraphQL, tRPC, gRPC, and inbound webhooks \u2014 covering BOLA, BFLA, BOPLA/mass assignment, GraphQL resolver/alias/federation attacks, webhook HMAC verification, and paired owner-vs-non-owner evidence. Use when asked for an 'API security audit,' 'BOLA/IDOR check,' 'BFLA,' 'mass assignment,' 'GraphQL security review,' 'webhook signature audit,' or 'OWASP API Top 10.' Do not use for live automated OpenAPI DAST scanning \u2014 use zap-api-dast.",
+      "references": [
+        "skills/owasp-api-graphql-audit/references/api-top10-2023.md",
+        "skills/owasp-api-graphql-audit/references/graphql-and-webhooks.md"
+      ],
+      "scripts": []
+    },
+    {
+      "name": "owasp-web-audit",
+      "path": "skills/owasp-web-audit/SKILL.md",
+      "description": "Source-code security review against all ten OWASP Top 10:2025 categories (A01 Broken Access Control & SSRF through A10 Mishandling of Exceptional Conditions), including hidden framework RPCs, auth-check ordering, foreign-key IDOR, and PR/diff-scoped audits. Use when asked for an 'OWASP audit,' 'OWASP Top 10 review,' 'secure code review,' 'PR security review,' 'diff security check,' 'SQLi/XSS/SSRF code audit,' or 'check web app source for vulnerabilities.' Do not use for live black-box scanning \u2014 use zap-baseline-passive.",
+      "references": [
+        "skills/owasp-web-audit/references/diff-and-framework-rpcs.md",
+        "skills/owasp-web-audit/references/owasp-2025-a01-a10.md"
+      ],
+      "scripts": [
+        "skills/owasp-web-audit/scripts/findings_to_sarif.py",
+        "skills/owasp-web-audit/scripts/validate_findings.py"
+      ]
+    },
+    {
+      "name": "secrets-deps-scanner-pipeline",
+      "path": "skills/secrets-deps-scanner-pipeline/SKILL.md",
+      "description": "Orchestrate deterministic security scanners across repos or fleets (gitleaks/betterleaks, semgrep, osv-scanner, trivy, checkov, govulncheck, Supabase advisors), audit leaked secrets (publishable vs restricted vs secret keys, redact values, rotate before history rewrite), check dependency supply-chain risks and CISA KEV/EPSS, and manage 90-day expiring suppressions with SARIF/findings.json output. Use when asked to 'scan for secrets,' 'audit dependencies/CVEs,' 'set up security scanners in CI,' 'configure gitleaks/semgrep/osv-scanner/trivy,' or 'run a patch sweep.' Do not use for live DAST web scanning \u2014 use zap-baseline-passive.",
+      "references": [
+        "skills/secrets-deps-scanner-pipeline/references/scanner-pipeline-and-suppressions.md",
+        "skills/secrets-deps-scanner-pipeline/references/secrets-and-dependency-triage.md"
+      ],
+      "scripts": []
+    },
+    {
+      "name": "security-audit-harness",
+      "path": "skills/security-audit-harness/SKILL.md",
+      "description": "Cloudflare-style multi-agent security audit harness orchestrating Phase 2 coverage-led hunting waves, sandbox and write-isolation guardrails, wildcard/obvious-things passes, and post-wave coverage critics across domain companion skills. Use when asked to 'run a full security audit,' 'orchestrate security hunters,' 'run coverage-led vulnerability hunting,' or 'execute a deep multi-agent codebase security review.' Do not use for single-finding triage alone \u2014 use finding-verification-triage.",
+      "references": [
+        "skills/security-audit-harness/references/attack-class-selector.md",
+        "skills/security-audit-harness/references/hunting-waves-and-sandbox.md"
+      ],
+      "scripts": [
+        "skills/security-audit-harness/scripts/validate_coverage.py"
+      ]
+    },
+    {
+      "name": "security-recon-coverage",
+      "path": "skills/security-recon-coverage/SKILL.md",
+      "description": "Phase 1 Cloudflare-style security reconnaissance, architecture mapping, white-box-to-black-box Target Map construction, and deterministic RFC 3986 coverage-ledger.json seeding and validation before vulnerability hunting. Use when asked to 'map attack surface,' 'build architecture.md,' 'seed coverage-ledger.json,' 'map trust boundaries and entrypoints,' or 'prepare recon for a codebase audit.' Do not use for active network port scanning or live web fuzzing \u2014 use zap-baseline-passive.",
+      "references": [
+        "skills/security-recon-coverage/references/coverage-ledger.schema.json",
+        "skills/security-recon-coverage/references/recon-agents-and-ledger.md"
+      ],
+      "scripts": [
+        "skills/security-recon-coverage/scripts/validate_coverage.py"
+      ]
+    },
+    {
+      "name": "security-start",
+      "path": "skills/security-start/SKILL.md",
+      "description": "Entry-point security router for vague or open-ended requests that inspects the workspace stack, asks at most three clarifying questions, and routes in order to the exact sub-skills across OWASP, ZAP, Cloudflare audit harness, AI/MCP, cloud, secrets, or incident response. Use when the user asks 'where do I start with security,' 'is my app secure,' 'make this secure,' 'security checkup,' or 'which security skill should I run.' Do not use when the user already names a specific target like OWASP ZAP, GraphQL BOLA, or CI/CD \u2014 invoke that skill directly.",
+      "references": [
+        "skills/security-start/references/routing-matrix.md"
+      ],
+      "scripts": []
+    },
+    {
+      "name": "web-protocol-auth-audit",
+      "path": "skills/web-protocol-auth-audit/SKILL.md",
+      "description": "Deep HTTP-protocol framing, web cache poisoning/deception, browser session/CSRF, federated identity (JWT, OAuth/OIDC, SAML), MFA/WebAuthn passkeys, account recovery/linking, API-key scope, and mTLS authentication boundary audit. Use when asked to review 'HTTP request smuggling/desync,' 'web cache poisoning,' 'CSRF,' 'session fixation,' 'JWT/OAuth/OIDC/SAML verification,' 'passkey/WebAuthn,' 'password reset,' or 'mTLS authentication.' Do not use for general CRUD endpoint BOLA sweeps \u2014 use owasp-api-graphql-audit.",
+      "references": [
+        "skills/web-protocol-auth-audit/references/http-framing-and-cache.md",
+        "skills/web-protocol-auth-audit/references/identity-jwt-oauth-mfa-mtls.md"
+      ],
+      "scripts": []
+    },
+    {
+      "name": "zap-active-daemon-triage",
+      "path": "skills/zap-active-daemon-triage/SKILL.md",
+      "description": "OWASP ZAP Sub-Skill 4: Run guarded active scans (zap-full-scan.py and activeScan policies), drive headless ZAP daemon via Python zapv2 API and custom --hook scripts, and convert ZAP JSON reports (site[].alerts[]) into validated findings.json, hardening-notes.md, and SARIF 2.1.0. Use when asked to 'run zap-full-scan.py,' 'configure ZAP active scan policy,' 'automate ZAP with Python zapv2 or hooks,' or 'triage/convert ZAP JSON report to findings.json and SARIF.' Do not use for passive-only baseline checks \u2014 use zap-baseline-passive.",
+      "references": [
+        "skills/zap-active-daemon-triage/references/active-policies-and-daemon.md",
+        "skills/zap-active-daemon-triage/references/zap-alert-triage-rules.md"
+      ],
+      "scripts": [
+        "skills/zap-active-daemon-triage/scripts/findings_to_sarif.py",
+        "skills/zap-active-daemon-triage/scripts/validate_findings.py",
+        "skills/zap-active-daemon-triage/scripts/zap_to_findings.py"
+      ]
+    },
+    {
+      "name": "zap-api-dast",
+      "path": "skills/zap-api-dast/SKILL.md",
+      "description": "OWASP ZAP Sub-Skill 2: Dynamic API security testing with zap-api-scan.py and ZAP Automation Framework for OpenAPI/Swagger, GraphQL, and SOAP/WSDL APIs \u2014 including safe passive mode (-S), host override (-O), schema import (--schema), and API-Minimal.policy tuning. Use when asked to 'scan an OpenAPI spec with ZAP,' 'run zap-api-scan.py,' 'DAST test a REST, GraphQL, or SOAP API with ZAP,' or 'import Swagger into OWASP ZAP.' Do not use for source-code API BOLA/resolver audits \u2014 use owasp-api-graphql-audit.",
+      "references": [
+        "skills/zap-api-dast/references/openapi-graphql-soap.md"
+      ],
+      "scripts": [
+        "skills/zap-api-dast/scripts/zap_plan_generator.py"
+      ]
+    },
+    {
+      "name": "zap-automation-auth",
+      "path": "skills/zap-automation-auth/SKILL.md",
+      "description": "OWASP ZAP Sub-Skill 3: Author and run modern ZAP Automation Framework YAML plans (zap.sh -cmd -autorun plan.yaml) with scoped contexts, excludePaths, Form/JSON-Bearer/OAuth2/Browser/Client-Script authentication, session verification stats gates, and offline plan generation. Use when asked to 'create a ZAP Automation Framework YAML plan,' 'configure authenticated ZAP scanning,' 'set up OAuth2 or Bearer login in ZAP,' or 'verify ZAP login state.' Do not use for quick unauthenticated baseline runs \u2014 use zap-baseline-passive.",
+      "references": [
+        "skills/zap-automation-auth/references/af-jobs-and-stats.md",
+        "skills/zap-automation-auth/references/auth-json-oauth2-browser.md"
+      ],
+      "scripts": [
+        "skills/zap-automation-auth/scripts/zap_plan_generator.py"
+      ]
+    },
+    {
+      "name": "zap-baseline-passive",
+      "path": "skills/zap-baseline-passive/SKILL.md",
+      "description": "OWASP ZAP Sub-Skill 1: Run safe passive web baseline scans (zap-baseline.py) using ghcr.io/zaproxy/zaproxy:stable, configure traditional, Client, and Ajax spiders for SPAs, tune rules.tsv (IGNORE/INFO/WARN/FAIL), and set up non-destructive CI/CD DAST quality gates. Use when asked to 'run a ZAP baseline scan,' 'passive DAST scan,' 'spider an SPA with ZAP,' 'tune ZAP rules.tsv,' or 'add ZAP baseline to GitHub Actions.' Do not use for OpenAPI/GraphQL API scans (use zap-api-dast) or active attack scans (use zap-active-daemon-triage).",
+      "references": [
+        "skills/zap-baseline-passive/references/baseline-spiders-and-rules.md"
+      ],
+      "scripts": []
+    }
+  ]
+}

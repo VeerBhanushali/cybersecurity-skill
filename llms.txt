@@ -1,0 +1,37 @@
+# AegisSec Skills (`cybersecurity-skill`) — llms.txt
+
+> **Summary:** Open-source, modular 19-skill Cybersecurity Audit, OWASP ZAP DAST, Emerging CVE Reachability, and Novel Vulnerability Research suite for AI coding agents (Antigravity, Claude Code, Cursor, OpenAI Codex CLI, GitHub Copilot, Gemini CLI, and agentskills.io).
+
+- Canonical Repository: https://github.com/VeerBhanushali/cybersecurity-skill
+- License: MIT
+- Total Skills: 19 modular sub-skills + 2 read-only adversarial agents (`finding-verifier`, `coverage-critic`)
+- Standards Covered: OWASP Top 10:2025, OWASP API Security Top 10 (2023), OWASP MASVS, OWASP ZAP Automation Framework, MITRE ATT&CK v19.1, NIST CSF 2.0, MITRE D3FEND, MITRE ATLAS, NIST AI RMF, MITRE F3 v1.1, CISA KEV, FIRST EPSS, SARIF 2.1.0, STIX 2.1, TLP 2.0.
+
+## Core Documentation
+- [README.md](README.md): Complete overview, architecture diagram, 19-skill directory, quick-start commands, and FAQ.
+- [INSTALL.md](INSTALL.md): Platform installation instructions for Antigravity, Claude Code, Cursor, and Codex CLI.
+- [AGENTS.md](AGENTS.md): Agent entry-point index and validation commands.
+- [SECURITY.md](SECURITY.md): Authorized and defensive use policy.
+- [docs/MASTER_GUIDE.md](docs/MASTER_GUIDE.md): Consolidated cybersecurity skill engineering guide.
+- [index.json](index.json): Machine-readable skill index for automated agent discovery.
+
+## Skill Directory (19 Modular Skills)
+- `skills/security-start/SKILL.md`: Stack inspection and 3-question security workflow router.
+- `skills/security-recon-coverage/SKILL.md`: Phase 1 architecture mapping, Target Map, and deterministic `coverage-ledger.json`.
+- `skills/security-audit-harness/SKILL.md`: Phase 2 isolated hunting waves, OS sandbox rules, and `coverage-critic`.
+- `skills/finding-verification-triage/SKILL.md`: Phases 3-6 adversarial `finding-verifier` refutation, severity calibration, `findings.json`, and SARIF 2.1.0 export.
+- `skills/owasp-web-audit/SKILL.md`: OWASP Top 10:2025 source-code audit, hidden framework RPCs, and PR diff mode.
+- `skills/owasp-api-graphql-audit/SKILL.md`: OWASP API Top 10:2023 (BOLA, BFLA, BOPLA), GraphQL resolvers, and webhook HMAC verification.
+- `skills/web-protocol-auth-audit/SKILL.md`: HTTP framing/desync, web cache poisoning, CSRF, JWT, OAuth/OIDC, SAML, MFA/passkeys, and mTLS.
+- `skills/client-side-mobile-ipc-audit/SKILL.md`: DOM XSS, `postMessage`, prototype pollution, OWASP MASVS mobile, Electron, and local IPC.
+- `skills/business-logic-race-testing/SKILL.md`: Domain invariant modeling, state-machine abuse, numeric arbitrage, and TOCTOU race testing.
+- `skills/zap-baseline-passive/SKILL.md`: OWASP ZAP passive `zap-baseline.py`, Client/Ajax SPA spiders, `rules.tsv`, and CI gates.
+- `skills/zap-api-dast/SKILL.md`: OWASP ZAP `zap-api-scan.py` for OpenAPI/Swagger, GraphQL, and SOAP (`-S` safe mode, `-O` host override).
+- `skills/zap-automation-auth/SKILL.md`: OWASP ZAP Automation Framework YAML plans, JSON/OAuth2/Browser auth, and stats verification gates.
+- `skills/zap-active-daemon-triage/SKILL.md`: Guarded `zap-full-scan.py`, `zapv2` daemon API, Docker `--hook` callbacks, and ZAP JSON to `findings.json`/SARIF.
+- `skills/novel-vuln-and-cve-research/SKILL.md`: Emerging CVE call-graph reachability (OSV/NVD/KEV/EPSS) plus novel 0-day bug discovery via parser differentials, tested Semgrep variant rules, and fuzzing.
+- `skills/ai-llm-mcp-security/SKILL.md`: LLM/RAG prompt injection, MCP trust, confused-deputy tools, and offline agent extension/Unicode scanner.
+- `skills/cloud-containers-cicd-audit/SKILL.md`: GitHub Actions pwn-requests/SHA-pinning/OIDC, Docker/K8s, PaaS drift, and Postgres/Supabase RLS.
+- `skills/secrets-deps-scanner-pipeline/SKILL.md`: Deterministic `gitleaks`, `semgrep`, `osv-scanner`, `trivy`, `checkov`, key triage, and 90-day suppressions.
+- `skills/native-memory-protocols-dos/SKILL.md`: C/C++/Rust `unsafe`/FFI memory safety, `libFuzzer`/`cargo-fuzz`, gRPC/queues, ReDoS, and tenant data lifecycle.
+- `skills/blue-team-dfir-cti-purple/SKILL.md`: PICERL incident response, log watch, static malware/STIX 2.1, Sigma/YARA QA, and ATT&CK/CSF/D3FEND/ATLAS/F3 mapping.

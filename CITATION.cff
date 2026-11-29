@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use AegisSec Skills (cybersecurity-skill) in your research or security workflows, please cite it as below."
+title: "AegisSec Skills: Unified Modular Cybersecurity, OWASP ZAP DAST & Novel Vulnerability Research Suite"
+authors:
+  - name: "Veer Bhanushali"
+    website: "https://github.com/VeerBhanushali"
+repository-code: "https://github.com/VeerBhanushali/cybersecurity-skill"
+url: "https://github.com/VeerBhanushali/cybersecurity-skill"
+license: MIT
+version: 2.0.0
+date-released: 2026-11-29
+keywords:
+  - cybersecurity
+  - owasp-zap
+  - owasp-top-10
+  - ai-agents
+  - dast
+  - vulnerability-research
+  - sarif
