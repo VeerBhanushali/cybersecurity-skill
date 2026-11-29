@@ -59,7 +59,7 @@ python scripts/validate_repo.py
 
 ### Install for Your AI Agent
 - **Antigravity:** Copy `skills/*` into `.agents/skills/` (workspace) or `~/.gemini/config/plugins/cybersecurity-skill/` (global).
-- **Claude Code:** Copy `skills/*` into `~/.claude/skills/` and `agents/*.md` into `~/.claude/agents/`, or add via `.claude-plugin/marketplace.json`.
+- **Claude Code Marketplace:** Run `/plugin marketplace add VeerBhanushali/cybersecurity-skill` then `/plugin install cybersecurity-skill@aegis-sec-skills` (or copy `skills/*` & `agents/*.md` manually).
 - **Cursor:** Copy `adapters/cursor/*.mdc` into `.cursor/rules/`.
 - **OpenAI Codex CLI:** Copy `skills/*` into `~/.codex/skills/` alongside `AGENTS.md`.
 
