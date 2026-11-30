@@ -23,7 +23,7 @@ Every `confirmed` finding must state concretely:
 ## 3. Rationalizations to Reject
 
 ### Inflating / False-Confirmation Traps
-- *"This function (`eval`, raw SQL) is dangerous"* → Prove attacker-controlled input actually reaches it unvalidated.
+- *"This sink (dynamic code evaluation, raw SQL) is dangerous"* → Prove attacker-controlled input actually reaches it unvalidated.
 - *"Could be critical if chained"* → Prove every link in code, or record unproven links as blockers/hardening notes.
 - *"Scanner / ZAP / TODO comment says vulnerable"* → Read the executing code; tool labels are leads, not proof.
 

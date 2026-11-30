@@ -17,4 +17,4 @@ Select domain companions strictly from **source-visible trust boundaries** ident
 ## Always Include Two Cross-Cutting Units on Full Audits
 
 1. **Wildcard Hunter:** Inspect strange, half-finished, `legacy`/`hack`/`temp`, or undocumented code paths; API calls the UI never makes; unsafe feature combinations (preview + cache + localization, OAuth + impersonation); and untested edge cases.
-2. **Obvious Things Hunter:** Literally verify hardcoded secrets, `TODO: auth`/`FIXME` security comments, `/debug`/`/metrics`/`/actuator`/`/.env` exposure, `.gitignore` gaps, dynamic `eval`/`exec`, CORS `*` + credentials, open redirects, and production stack traces — tracing full impact before reporting.
+2. **Obvious Things Hunter:** Literally verify hardcoded secrets, `TODO: auth`/`FIXME` security comments, `/debug`/`/metrics`/`/actuator`/environment-file exposure, `.gitignore` gaps, dynamic code evaluation or shell sinks, CORS `*` + credentials, open redirects, and production stack traces — tracing full impact before reporting.

@@ -1,6 +1,6 @@
 # Browser, SPA, Extension & Cross-Window Messaging Checks
 
-- **DOM XSS & Redirect Sinks:** Trace `location.search`, `location.hash`, `document.referrer`, `window.name`, and hydrated state into `innerHTML`, `outerHTML`, `document.write`, `dangerouslySetInnerHTML`, `v-html`, `{@html}`, `eval`, and `location.assign()` (`javascript:` / `data:` schemes).
+- **DOM XSS & Redirect Sinks:** Trace `location.search`, `location.hash`, `document.referrer`, `window.name`, and hydrated state into `innerHTML`, `outerHTML`, `document.write`, `dangerouslySetInnerHTML`, `v-html`, `{@html}`, dynamic code-evaluation sinks, and `location.assign()` (`javascript:` / `data:` schemes).
 - **`postMessage` Origin & Source Trust:**
   - Receiving: Require strict equality check on `event.origin === "https://trusted.example.com"` (watch unanchored regexes like `/trusted\.com/` matched by `evil-trusted.com`).
   - Sending: Never send tokens or state with `targetWindow.postMessage(secret, "*")`.
