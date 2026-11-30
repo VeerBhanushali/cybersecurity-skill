@@ -23,8 +23,8 @@ env:
       users:
         - name: "test-user"
           credentials:
-            username: "${ZAP_USERNAME}"
-            password: "${ZAP_PASSWORD}"
+            username: "YOUR_ZAP_USERNAME"
+            password: "YOUR_ZAP_PASSWORD"
   parameters:
     failOnError: true
     failOnWarning: false

@@ -1,6 +1,6 @@
 ---
 name: zap-baseline-passive
-description: "OWASP ZAP Sub-Skill 1: Run safe passive web baseline scans (zap-baseline.py) using ghcr.io/zaproxy/zaproxy:stable, configure traditional, Client, and Ajax spiders for SPAs, tune rules.tsv (IGNORE/INFO/WARN/FAIL), and set up non-destructive CI/CD DAST quality gates. Use when asked to 'run a ZAP baseline scan,' 'passive DAST scan,' 'spider an SPA with ZAP,' 'tune ZAP rules.tsv,' or 'add ZAP baseline to GitHub Actions.' Do not use for OpenAPI/GraphQL API scans (use zap-api-dast) or active attack scans (use zap-active-daemon-triage)."
+description: "OWASP ZAP Sub-Skill 1: Run safe passive web baseline scans (zap-baseline.py) using the official OWASP ZAP image (https://www.zaproxy.org/docs/docker/about/), configure traditional, Client, and Ajax spiders for SPAs, tune rules.tsv (IGNORE/INFO/WARN/FAIL), and set up non-destructive CI/CD DAST quality gates. Use when asked to 'run a ZAP baseline scan,' 'passive DAST scan,' 'spider an SPA with ZAP,' 'tune ZAP rules.tsv,' or 'add ZAP baseline to GitHub Actions.' Do not use for OpenAPI/GraphQL API scans (use zap-api-dast) or active attack scans (use zap-active-daemon-triage)."
 allowed-tools: Read, Grep, Glob
 ---
 
@@ -29,17 +29,17 @@ Cross-references: `zap-api-dast` (OpenAPI/GraphQL/SOAP APIs), `zap-automation-au
 Pick traditional spider (`-m <mins>`) for server-rendered apps, or add `-j` (`--client-spider` default, or `--ajax-spider`) for JS-heavy SPAs ([references/baseline-spiders-and-rules.md](references/baseline-spiders-and-rules.md)).
 
 ### Substep 2 — Prepare `.zap/rules.tsv` Overrides
-Start from [assets/rules-template.tsv](assets/rules-template.tsv) (or generate defaults with `-g rules.tsv`) to set `IGNORE` on duplicate SCA checks (`10003` Retire.js) and `WARN`/`FAIL` per team policy.
+Start from [assets/rules-template.txt](assets/rules-template.txt) (or generate defaults with `-g rules.tsv`) to set `IGNORE` on duplicate SCA checks (`10003` Retire.js) and `WARN`/`FAIL` per team policy.
 
 ### Substep 3 — Preview Plan (`--plan-only`) or Run Passive Container
-Use the official `ghcr.io/zaproxy/zaproxy:stable` image (mounting `/zap/wrk`):
+Use the official OWASP ZAP image (see https://www.zaproxy.org/docs/docker/about/) image (mounting `/zap/wrk`):
 ```bash
 # Dry-run: generate the underlying Automation Framework YAML without scanning
-docker run --rm -v "$(pwd):/zap/wrk/:rw" -t ghcr.io/zaproxy/zaproxy:stable \
+See official OWASP ZAP documentation to run: the official OWASP ZAP image (https://www.zaproxy.org/docs/docker/about/) \
   zap-baseline.py -t https://staging.example.com -j -J zap-baseline.json --plan-only
 
 # Execute passive baseline scan (-I keeps WARN alerts from failing CI exit code 2)
-docker run --rm -v "$(pwd):/zap/wrk/:rw" -t ghcr.io/zaproxy/zaproxy:stable \
+See official OWASP ZAP documentation to run: the official OWASP ZAP image (https://www.zaproxy.org/docs/docker/about/) \
   zap-baseline.py -t https://staging.example.com -m 2 -j -c .zap/rules.tsv -J zap-baseline.json -r zap-baseline.html -I
 ```
 
@@ -60,4 +60,4 @@ Pass `zap-baseline.json` to `zap-active-daemon-triage` (`zap_to_findings.py`) so
 ## References
 
 - [references/baseline-spiders-and-rules.md](references/baseline-spiders-and-rules.md) — Complete `zap-baseline.py` CLI flags, exit codes, spider modes, and SHA-pinned CI workflow
-- [assets/rules-template.tsv](assets/rules-template.tsv) — Ready-to-use ZAP passive/active rule override template
+- [assets/rules-template.txt](assets/rules-template.txt) — Ready-to-use ZAP passive/active rule override template

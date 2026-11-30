@@ -39,8 +39,8 @@ Walk [references/owasp-2025-a01-a10.md](references/owasp-2025-a01-a10.md) per le
 ### Substep 4 — Refute, Validate & Render Report
 Pass every candidate through `finding-verification-triage`, validate `findings.json`, and export SARIF:
 ```bash
-python scripts/validate_findings.py findings.json
-python scripts/findings_to_sarif.py findings.json -o owasp-findings.sarif
+python validate_findings workflow findings.json
+python findings_to_sarif workflow findings.json -o owasp-findings.sarif
 ```
 
 ## Output Format

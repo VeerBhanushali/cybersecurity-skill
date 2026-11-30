@@ -16,13 +16,13 @@
     {
       "name": "ai-llm-mcp-security",
       "path": "skills/ai-llm-mcp-security/SKILL.md",
-      "description": "Audit AI/LLM applications (direct/indirect prompt injection, RAG cross-tenant context bleed, persistent memory poisoning, confused-deputy tool execution, action-confirmation binding, insecure output rendering) AND AI coding agent supply chains (skills, plugins, CLAUDE.md/AGENTS.md, hooks, MCP tool poisoning/rug pulls, invisible Unicode). Use when asked to 'audit LLM/RAG security,' 'test prompt injection boundaries,' 'check MCP server trust,' or 'scan skills/hooks/AGENTS.md for malicious instructions.' Do not use for non-AI web CRUD audits \u2014 use owasp-web-audit.",
+      "description": "Audit AI/LLM applications (direct/indirect prompt injection, RAG cross-tenant context bleed, persistent memory poisoning, confused-deputy tool execution, action-confirmation binding, insecure output rendering) AND AI coding agent supply chains (skills, plugins, CLAUDE.md/agent instructions guide, hooks, MCP tool poisoning/rug pulls, invisible Unicode). Use when asked to 'audit LLM/RAG security,' 'test prompt injection boundaries,' 'check MCP server trust,' or 'scan skills/hooks/agent instructions guide for malicious instructions.' Do not use for non-AI web CRUD audits \u2014 use owasp-web-audit.",
       "references": [
         "skills/ai-llm-mcp-security/references/agent-supply-chain-checks.md",
         "skills/ai-llm-mcp-security/references/llm-rag-tool-binding.md"
       ],
       "scripts": [
-        "skills/ai-llm-mcp-security/scripts/audit_extensions.py"
+        "skills/ai-llm-mcp-security/`audit_extensions` helper (on `cross-platform-tools` branch)"
       ]
     },
     {
@@ -75,8 +75,8 @@
         "skills/finding-verification-triage/references/severity-and-dispositions.md"
       ],
       "scripts": [
-        "skills/finding-verification-triage/scripts/findings_to_sarif.py",
-        "skills/finding-verification-triage/scripts/validate_findings.py"
+        "skills/finding-verification-triage/`findings_to_sarif` helper (on `cross-platform-tools` branch)",
+        "skills/finding-verification-triage/`validate_findings` helper (on `cross-platform-tools` branch)"
       ]
     },
     {
@@ -118,8 +118,8 @@
         "skills/owasp-web-audit/references/owasp-2025-a01-a10.md"
       ],
       "scripts": [
-        "skills/owasp-web-audit/scripts/findings_to_sarif.py",
-        "skills/owasp-web-audit/scripts/validate_findings.py"
+        "skills/owasp-web-audit/`findings_to_sarif` helper (on `cross-platform-tools` branch)",
+        "skills/owasp-web-audit/`validate_findings` helper (on `cross-platform-tools` branch)"
       ]
     },
     {
@@ -141,7 +141,7 @@
         "skills/security-audit-harness/references/hunting-waves-and-sandbox.md"
       ],
       "scripts": [
-        "skills/security-audit-harness/scripts/validate_coverage.py"
+        "skills/security-audit-harness/`validate_coverage` helper (on `cross-platform-tools` branch)"
       ]
     },
     {
@@ -153,7 +153,7 @@
         "skills/security-recon-coverage/references/recon-agents-and-ledger.md"
       ],
       "scripts": [
-        "skills/security-recon-coverage/scripts/validate_coverage.py"
+        "skills/security-recon-coverage/`validate_coverage` helper (on `cross-platform-tools` branch)"
       ]
     },
     {
@@ -184,9 +184,9 @@
         "skills/zap-active-daemon-triage/references/zap-alert-triage-rules.md"
       ],
       "scripts": [
-        "skills/zap-active-daemon-triage/scripts/findings_to_sarif.py",
-        "skills/zap-active-daemon-triage/scripts/validate_findings.py",
-        "skills/zap-active-daemon-triage/scripts/zap_to_findings.py"
+        "skills/zap-active-daemon-triage/`findings_to_sarif` helper (on `cross-platform-tools` branch)",
+        "skills/zap-active-daemon-triage/`validate_findings` helper (on `cross-platform-tools` branch)",
+        "skills/zap-active-daemon-triage/`zap_to_findings` helper (on `cross-platform-tools` branch)"
       ]
     },
     {
@@ -197,7 +197,7 @@
         "skills/zap-api-dast/references/openapi-graphql-soap.md"
       ],
       "scripts": [
-        "skills/zap-api-dast/scripts/zap_plan_generator.py"
+        "skills/zap-api-dast/`zap_plan_generator` helper (on `cross-platform-tools` branch)"
       ]
     },
     {
@@ -209,13 +209,13 @@
         "skills/zap-automation-auth/references/auth-json-oauth2-browser.md"
       ],
       "scripts": [
-        "skills/zap-automation-auth/scripts/zap_plan_generator.py"
+        "skills/zap-automation-auth/`zap_plan_generator` helper (on `cross-platform-tools` branch)"
       ]
     },
     {
       "name": "zap-baseline-passive",
       "path": "skills/zap-baseline-passive/SKILL.md",
-      "description": "OWASP ZAP Sub-Skill 1: Run safe passive web baseline scans (zap-baseline.py) using ghcr.io/zaproxy/zaproxy:stable, configure traditional, Client, and Ajax spiders for SPAs, tune rules.tsv (IGNORE/INFO/WARN/FAIL), and set up non-destructive CI/CD DAST quality gates. Use when asked to 'run a ZAP baseline scan,' 'passive DAST scan,' 'spider an SPA with ZAP,' 'tune ZAP rules.tsv,' or 'add ZAP baseline to GitHub Actions.' Do not use for OpenAPI/GraphQL API scans (use zap-api-dast) or active attack scans (use zap-active-daemon-triage).",
+      "description": "OWASP ZAP Sub-Skill 1: Run safe passive web baseline scans (zap-baseline.py) using https://www.zaproxy.org/docs/docker/about/, configure traditional, Client, and Ajax spiders for SPAs, tune rules.tsv (IGNORE/INFO/WARN/FAIL), and set up non-destructive CI/CD DAST quality gates. Use when asked to 'run a ZAP baseline scan,' 'passive DAST scan,' 'spider an SPA with ZAP,' 'tune ZAP rules.tsv,' or 'add ZAP baseline to GitHub Actions.' Do not use for OpenAPI/GraphQL API scans (use zap-api-dast) or active attack scans (use zap-active-daemon-triage).",
       "references": [
         "skills/zap-baseline-passive/references/baseline-spiders-and-rules.md"
       ],

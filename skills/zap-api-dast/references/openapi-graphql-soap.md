@@ -1,6 +1,6 @@
 # `zap-api-scan.py` OpenAPI, GraphQL & SOAP Reference
 
-## 1. Critical Flags (`repos/zaproxy/docker/zap-api-scan.py`)
+## 1. Critical Flags (`official OWASP ZAP zap-api-scan.py`)
 - `-t <target>`: Local file (`/zap/wrk/openapi.json`) or URL for OpenAPI/SOAP, or endpoint URL for GraphQL
 - `-f <openapi|soap|graphql>`: Mandatory API format selector
 - `-S`: **Safe Mode** — skips active scanning and runs passive baseline only (**always run first!**)

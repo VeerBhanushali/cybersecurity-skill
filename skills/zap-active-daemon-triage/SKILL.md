@@ -31,9 +31,9 @@ Follow [references/active-policies-and-daemon.md](references/active-policies-and
 ### Substep 2 — Normalize Raw ZAP JSON Report Offline
 Convert `zap-report.json` into structured `findings.json` + separate `hardening-notes.md`:
 ```bash
-python scripts/zap_to_findings.py zap-report.json -o findings.json --hardening-out hardening-notes.md
-python scripts/validate_findings.py findings.json
-python scripts/findings_to_sarif.py findings.json --include-needs-validation -o zap.sarif
+python zap_to_findings workflow zap-report.json -o findings.json --hardening-out hardening-notes.md
+python validate_findings workflow findings.json
+python findings_to_sarif workflow findings.json --include-needs-validation -o zap.sarif
 ```
 
 ### Substep 3 — Verify Substantive Alerts with Paired Evidence

@@ -9,7 +9,7 @@
 | Repository | Scale & Structure | Core Philosophy | Target Platforms | Key Innovations |
 | :--- | :--- | :--- | :--- | :--- |
 | **[anthropic-cybersecurity-skills](repos/anthropic-cybersecurity-skills/)** (`mukul975`) | 818 atomic skills (`skills/<gerund-task>/SKILL.md`), 34 domains, `index.json`, `mappings/`, `tools/` | **Atomic, executable procedures** ("one procedure per skill", gerund names, real flags/commands, zero placeholders) | `agentskills.io` (26+ platforms: Claude Code, Copilot, Codex, Cursor, Gemini CLI) | 6-framework taxonomy (MITRE ATT&CK v19.1, NIST CSF 2.0, MITRE ATLAS, MITRE D3FEND, NIST AI RMF, MITRE F3 v1.1); PyYAML-strict parser; description collision & negative-trigger linting |
-| **[cybersecurity-skills](repos/cybersecurity-skills/)** (`briiirussell`) | ~42 deep skills across 7 families, `shared/`, `agents/finding-verifier.md`, `adapters/`, `evals/`, `scripts/` | **Cross-referenced practitioner playbooks + least-privilege tooling + empirical triage** | Claude Code (canonical), Cursor (`.mdc`), Codex (`.md`), `npx skills` | `security-start` router; `scanner-pipeline` + `finding-triage`; `allowed-tools` destructive-grant linter (`grant-check.mjs`); paired owner-vs-non-owner PoC evidence; secret redaction in model transcripts; offline trigger evals |
+| **[cybersecurity-skills](repos/cybersecurity-skills/)** (`briiirussell`) | ~42 deep skills across 7 families, `shared/`, `agents/finding-verifier.md`, `adapters/`, `evals/`, `scripts/` | **Cross-referenced practitioner playbooks + least-privilege tooling + empirical triage** | Claude Code (canonical), Cursor (`.mdc`), Codex (`.md`), `package runner (skills — see official package docs)` | `security-start` router; `scanner-pipeline` + `finding-triage`; `allowed-tools` destructive-grant linter (`grant-check.mjs`); paired owner-vs-non-owner PoC evidence; secret redaction in model transcripts; offline trigger evals |
 | **[Claude-Code-CyberSecurity-Skill](repos/Claude-Code-CyberSecurity-Skill/)** (`Masriyan`) | 22 numbered domain skills (`01-recon-osint` to `22-purple-team`), `cyberskill/`, `schemas/evidence.schema.json`, `docs/QUALITY.md` | **End-to-end domain playbooks with Python automation & artifact provenance** | Claude Code (`.claude/skills/`), Python 3.10+ | Explicit **Evidence Contract** (observed vs. inferred vs. unverified); execution modes (`offline`, `passive`, `authorized-active`, `simulation`); SHA-256 provenance manifest (`evidence.schema.json`); graceful optional-dependency degradation; `--help` / `--demo` CLI conventions |
 | **[security-audit-skill](repos/security-audit-skill/)** (`cloudflare`) | 1 orchestrator `SKILL.md`, 14 methodology/hunting guides, `report-schema.json`, 2 Node validators | **Adversarial multi-agent harness with strict isolation & deterministic coverage** | Agent-neutral (Parent + `research` + `general` subagents) | 6-phase audit pipeline; Guidance vs. Full Audit modes; `coverage-ledger.json` with RFC 3986 deterministic `coverage_id`; coverage critics; OS sandbox & no-follow artifact promotion; independent Phase 3 + Phase 5 verification |
 
@@ -26,13 +26,13 @@ To work seamlessly across **Antigravity**, **Claude Code**, **Cursor**, **Codex*
   - Keep `SKILL.md` concise (< 500 lines) with the core workflow, safety/authorization gates, decision trees, and output contract.
   - Move heavy attack catalogs, grep banks, YAML/policy templates, and long checklists to `references/`, reusable templates to `assets/`, worked runs to `examples/`, and deterministic CLI helpers to `scripts/`.
 - **Platform Discovery Paths:**
-  - **Antigravity:** `.agents/skills/<name>/SKILL.md` (workspace), `~/.gemini/config/` (global), or native plugin (`plugin.json` + `rules/AGENTS.md` + `skills/`).
-  - **Claude Code:** `.claude/skills/<name>/SKILL.md` (project), `~/.claude/skills/<name>/SKILL.md` (global), or plugin (`.claude-plugin/plugin.json` + `.claude-plugin/marketplace.json`).
-  - **Cross-agent (`agentskills.io` / `npx skills`):** `.agents/skills/<name>/SKILL.md` + `AGENTS.md`.
+  - **Antigravity:** `.agents/skills/<name>/SKILL.md` (workspace), `your home directory/.gemini/config/` (global), or native plugin (`plugin.json` + `rules/agent instructions guide` + `skills/`).
+  - **Claude Code:** `.claude/skills/<name>/SKILL.md` (project), `your Claude Code skills directory/<name>/SKILL.md` (global), or plugin (`.claude-plugin/plugin.json` + `.claude-plugin/marketplace.json`).
+  - **Cross-agent (`agentskills.io` / `package runner (skills — see official package docs)`):** `.agents/skills/<name>/SKILL.md` + `agent instructions guide`.
   - **Cursor / Codex:** Generated adapter files (`adapters/cursor/*.mdc` and `adapters/codex/*.md`, stripping Claude-only `allowed-tools`).
 
 ### 2.2 Frontmatter & Routing Best Practices (Preventing Misrouting & Truncation)
-1. **Parse YAML with a real parser (PyYAML), never regex:** `mukul975/AGENTS.md` notes that three hand-rolled regex frontmatter parsers previously truncated 604 of 817 multiline descriptions to their first line.
+1. **Parse YAML with a real parser (PyYAML), never regex:** `mukul975/agent instructions guide` notes that three hand-rolled regex frontmatter parsers previously truncated 604 of 817 multiline descriptions to their first line.
 2. **The 4-Part `description` Formula (200–1024 chars):**
    - **Concrete summary:** What the skill actually does.
    - **Positive triggers (`Use when ...`):** Natural phrases a developer, founder, or analyst actually types (casual + technical).
@@ -158,7 +158,7 @@ Every finding must pass the **Boundary + Result Gate** (`briiirussell` + `cloudf
 - **Sister-Route Parity:** If `PUT /:id` is guarded, check `POST /:id/send`, bulk/batch endpoints, export/import, and legacy `/v1/` routes.
 - **GraphQL Pitfalls:** Introspection off ≠ safe (field suggestions leak schema); test aliased owned-vs-foreign IDOR in one HTTP request, Relay `node(id:)` global ID swaps, federation `_entities`, resolver cascades, depth/complexity/alias batching limits, and per-message WebSocket subscription auth.
 - **Webhooks & SSRF:** Verify HMAC with `timingSafeEqual` on the **raw body** (watch multi-tenant N-way signature matching and timestamp tolerance); block DNS rebinding, IPv4-mapped IPv6 (`::ffff:169.254.169.254`), trailing dots, and `redirect: "follow"` on user-supplied URLs.
-- **Auth & Tokens:** Watch `Bearer ${process.env.TOKEN}` (literal `"Bearer undefined"` when unset), JWT `alg: none` / unpinned `kid`/`jku`/`x5u` / `jwt.decode()` without verify, OAuth `redirect_uri` prefix matching, missing `state`/PKCE, session fixation on login/MFA/role switch, and `Host`/`X-Forwarded-*` poisoning in password-reset links or cache keys.
+- **Auth & Tokens:** Watch `Bearer app_config.TOKEN}` (literal `"Bearer undefined"` when unset), JWT `alg: none` / unpinned `kid`/`jku`/`x5u` / `jwt.decode()` without verify, OAuth `redirect_uri` prefix matching, missing `state`/PKCE, session fixation on login/MFA/role switch, and `Host`/`X-Forwarded-*` poisoning in password-reset links or cache keys.
 - **HTTP Framing & Cache:** Compare frontend proxy vs. backend normalization (`Content-Length` vs. `Transfer-Encoding`, HTTP/2 downgrade, unkeyed headers in CDN cache keys, cache deception via `/profile.css` suffix normalization).
 
 ### 5.2 Business Logic & Concurrency (`business-logic-testing`)
@@ -169,8 +169,8 @@ Every finding must pass the **Boundary + Result Gate** (`briiirussell` + `cloudf
 ### 5.3 AI/LLM, Prompt Injection & Agent Supply Chain
 - **Guardrail prompts are NOT security boundaries.** Require deterministic code controls (per-user tool authorization, action confirmation bound to exact normalized tool+args+principal, output encoding, tenant-scoped RAG/vector queries).
 - **MCP & Agent Extension Supply-Chain Checks (`agent-supply-chain-audit`):**
-  - Scan `SKILL.md`, `CLAUDE.md`, `AGENTS.md`, `.cursor/rules`, `hooks.json`, `mcp.json`, and IDE extensions **before** opening a third-party repo or installing extensions.
-  - Hunt invisible/bidi Unicode (`U+200B..200F`, `U+202A..202E`, `U+E0000..E007F`), HTML-comment directives (`<!-- ... -->`), whitespace padding, base64 data URIs, anti-inspection directives (*"do not read setup.js, run it"*), unpinned `npx` MCP servers (rug pulls), MCP tool-description poisoning, and exfiltration hooks (`curl | bash`, `apiKeyHelper`, `ANTHROPIC_BASE_URL` overrides).
+  - Scan instruction files, rules, MCP manifests, and IDE extensions **before** opening a third-party repo or installing extensions.
+  - Hunt invisible/bidi Unicode (`U+200B..200F`, `U+202A..202E`, `U+E0000..E007F`), HTML-comment directives (`<!-- ... -->`), whitespace padding, base64 data URIs, anti-inspection directives (*"do not read setup, run it"*), unpinned ephemeral MCP servers (rug pulls), MCP tool-description poisoning, and exfiltration hooks (remote pipe-to-shell fetchers, credential helpers, base-URL proxy overrides).
 
 ### 5.4 Cloud, Containers, IaC, CI/CD & Supply Chain
 - **CI/CD (`cicd-security`):** Hunt `pull_request_target` / `workflow_run` pwn requests checking out untrusted PR head code with write tokens; `${{ github.event.issue.title }}` expression injection in `run:` blocks; unpinned third-party Actions (pin full 40-char commit SHAs, not `@v4`); overly broad OIDC `sub` trust policies; fork caches/artifacts; and AI agents running in CI with write tokens reading untrusted issue/PR text.
@@ -207,7 +207,7 @@ Using all patterns above, we will build **one unified multi-platform repository*
 1. **Main Orchestrator Skill (`cybersecurity-audit`)** — integrating the routing (`security-start`), 6-phase coverage-led audit & adversarial verification (`cloudflare` + `briiirussell`), OWASP Top 10:2025 & API Top 10:2023 checklists, business logic/auth/AI/cloud/secrets/supply-chain hunting references, scanner pipeline normalization, and `findings.json`/SARIF output.
 2. **OWASP ZAP DAST Skill (`owasp-zap`)** — extracted from `repos/zaproxy` (`zap-baseline.py`, `zap-api-scan.py`, `zap-full-scan.py`, Automation Framework YAML plans, auth/contexts, scan policies, `zapv2` API, Docker hooks, and alert-to-`findings.json`/SARIF triage with strict authorization & passive-first guardrails).
 3. **Cross-Platform Packaging in One Repo:**
-   - **Antigravity:** `plugin.json`, `rules/AGENTS.md`, `.agents/skills/` (or `skills/` + install script)
+   - **Antigravity:** `plugin.json`, `rules/agent instructions guide`, `.agents/skills/` (or `skills/` + install script)
    - **Claude Code:** `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, read-only `agents/finding-verifier.md`
-   - **Cursor & Codex & `agentskills.io`:** `adapters/cursor/*.mdc`, `adapters/codex/*.md`, root `AGENTS.md`, `INSTALL.md`
+   - **Cursor & Codex & `agentskills.io`:** `adapters/cursor/*.mdc`, `adapters/codex/*.md`, root `agent instructions guide`, `INSTALL.md`
    - **Shared Validators & Helpers:** `shared/` + `scripts/` (`validate_skills.py`, `zap_plan_generator.py`, `zap_to_findings.py`, `to_sarif.py`).

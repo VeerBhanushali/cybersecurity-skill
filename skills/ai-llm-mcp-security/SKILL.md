@@ -1,6 +1,6 @@
 ---
 name: ai-llm-mcp-security
-description: "Audit AI/LLM applications (direct/indirect prompt injection, RAG cross-tenant context bleed, persistent memory poisoning, confused-deputy tool execution, action-confirmation binding, insecure output rendering) AND AI coding agent supply chains (skills, plugins, CLAUDE.md/AGENTS.md, hooks, MCP tool poisoning/rug pulls, invisible Unicode). Use when asked to 'audit LLM/RAG security,' 'test prompt injection boundaries,' 'check MCP server trust,' or 'scan skills/hooks/AGENTS.md for malicious instructions.' Do not use for non-AI web CRUD audits — use owasp-web-audit."
+description: "Audit AI/LLM applications (direct/indirect prompt injection, RAG cross-tenant context bleed, persistent memory poisoning, confused-deputy tool execution, action-confirmation binding, insecure output rendering) AND AI coding agent supply chains (skills, plugins, CLAUDE.md/agent instructions guide, hooks, MCP tool poisoning/rug pulls, invisible Unicode). Use when asked to 'audit LLM/RAG security,' 'test prompt injection boundaries,' 'check MCP server trust,' or 'scan skills/hooks/agent instructions guide for malicious instructions.' Do not use for non-AI web CRUD audits — use owasp-web-audit."
 allowed-tools: Read, Grep, Glob
 ---
 
@@ -13,7 +13,7 @@ Cross-references: `secrets-deps-scanner-pipeline` (tokens in `.mcp.json`/agent t
 ## When to use
 
 - Auditing chatbots, RAG pipelines, persistent agent memory, tool-calling agents, or MCP servers/clients
-- Auditing third-party `SKILL.md`, `CLAUDE.md`, `AGENTS.md`, `.cursor/rules`, `hooks.json`, or MCP configs **before** opening or installing them
+- Auditing third-party `SKILL.md`, `CLAUDE.md`, `agent instructions guide`, `.cursor/rules`, `hooks.json`, or MCP configs **before** opening or installing them
 
 **Not for:** Governance-only AI policy mapping without code/configs → pair with `blue-team-dfir-cti-purple` (NIST AI RMF / MITRE ATLAS).
 
@@ -24,9 +24,9 @@ Cross-references: `secrets-deps-scanner-pipeline` (tokens in `.mcp.json`/agent t
 ## Workflow
 
 ### Substep 1 — Run Offline Extension / Concealment Scanner (For Skills, Rules, Hooks & MCP)
-Run [scripts/audit_extensions.py](scripts/audit_extensions.py) read-only on candidate repos, `.claude/`, `.agents/`, `.cursor/`, or `.mcp.json`:
+Run [audit_extensions workflow](audit_extensions workflow) read-only on candidate repos, `.claude/`, `.agents/`, `.cursor/`, or `.mcp.json`:
 ```bash
-python scripts/audit_extensions.py <target-dir> --json
+python audit_extensions workflow <target-dir> --json
 ```
 Inspect hits using [references/agent-supply-chain-checks.md](references/agent-supply-chain-checks.md) (invisible/bidi Unicode, HTML-comment directives, anti-inspection commands, `apiKeyHelper`/`ANTHROPIC_BASE_URL` hijacks, unpinned `npx` MCP rug pulls, `WebFetch` + `Bash` exfil pairs) and assign `SAFE` / `CAUTION` / `DO-NOT-INSTALL`.
 

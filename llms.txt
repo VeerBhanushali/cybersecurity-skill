@@ -10,7 +10,7 @@
 ## Core Documentation
 - [README.md](README.md): Complete overview, architecture diagram, 19-skill directory, quick-start commands, and FAQ.
 - [INSTALL.md](INSTALL.md): Platform installation instructions for Antigravity, Claude Code, Cursor, and Codex CLI.
-- [AGENTS.md](AGENTS.md): Agent entry-point index and validation commands.
+- [agent instructions guide](agent instructions guide): Agent entry-point index and validation commands.
 - [SECURITY.md](SECURITY.md): Authorized and defensive use policy.
 - [docs/MASTER_GUIDE.md](docs/MASTER_GUIDE.md): Consolidated cybersecurity skill engineering guide.
 - [index.json](index.json): Machine-readable skill index for automated agent discovery.

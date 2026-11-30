@@ -8,7 +8,7 @@
 - **IaC / Containers:** `trivy fs --scanners vuln,misconfig,secret --format sarif --output .security/out/trivy.sarif .` and `checkov -d . -o sarif --output-file-path .security/out/`
 - **Database (Supabase):** `supabase db advisors --linked` + custom Semgrep rule for `using (t.col = t.col)` self-comparing RLS policies.
 
-*(In CI on PRs, read `.betterleaks.toml` and `.semgrep/` from the **base** branch `origin/$GITHUB_BASE_REF`, never the PR head, and always keep `BETTERLEAKS_VALIDATE=false`.)*
+*(In CI on PRs, read `.betterleaks.toml` and `.semgrep/` from the **base** branch `origin/YOUR_BASE_BRANCH_REF`, never the PR head, and always keep `BETTERLEAKS_VALIDATE=false`.)*
 
 ## 2. Cross-Tool Deduplication Fingerprints (No Line Numbers)
 

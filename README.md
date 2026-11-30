@@ -52,16 +52,16 @@ flowchart LR
 
 ### Clone & Verify Locally
 ```bash
-git clone https://github.com/VeerBhanushali/cybersecurity-skill.git
+download repository from GitHub https://github.com/VeerBhanushali/cybersecurity-skill.git
 cd cybersecurity-skill
-python scripts/validate_repo.py
+validate_repo helper (on cross-platform-tools branch)
 ```
 
 ### Install for Your AI Agent
-- **Antigravity:** Copy `skills/*` into `.agents/skills/` (workspace) or `~/.gemini/config/plugins/cybersecurity-skill/` (global).
+- **Antigravity:** Copy `skills/*` into `.agents/skills/` (workspace) or `your Antigravity plugins directory/cybersecurity-skill/` (global).
 - **Claude Code Marketplace:** Run `/plugin marketplace add VeerBhanushali/cybersecurity-skill` then `/plugin install cybersecurity-skill@aegis-sec-skills` (or copy `skills/*` & `agents/*.md` manually).
 - **Cursor:** Copy `adapters/cursor/*.mdc` into `.cursor/rules/`.
-- **OpenAI Codex CLI:** Copy `skills/*` into `~/.codex/skills/` alongside `AGENTS.md`.
+- **OpenAI Codex CLI:** Copy `skills/*` into `your Codex skills directory/` alongside `agent instructions guide`.
 
 Full instructions: [INSTALL.md](INSTALL.md).
 
@@ -89,9 +89,9 @@ Full instructions: [INSTALL.md](INSTALL.md).
 ### 3. OWASP ZAP DAST Suite (4 Skills)
 | Skill | Key Capabilities |
 |---|---|
-| [`zap-baseline-passive`](skills/zap-baseline-passive/SKILL.md) | Safe passive `zap-baseline.py` (`ghcr.io/zaproxy/zaproxy:stable`), Client/Ajax SPA spiders, `rules.tsv`, CI gates |
+| [`zap-baseline-passive`](skills/zap-baseline-passive/SKILL.md) | Safe passive `zap-baseline.py` (the official OWASP ZAP image (see https://www.zaproxy.org/docs/docker/about/)), Client/Ajax SPA spiders, `rules.tsv`, CI gates |
 | [`zap-api-dast`](skills/zap-api-dast/SKILL.md) | `zap-api-scan.py` for OpenAPI, GraphQL & SOAP (`-S` safe mode, `-O` host override, `API-Minimal.policy`) |
-| [`zap-automation-auth`](skills/zap-automation-auth/SKILL.md) | Automation Framework YAML plans (`zap.sh -cmd -autorun`), JSON/OAuth2/Browser auth (`${ZAP_*}`) & stats gates |
+| [`zap-automation-auth`](skills/zap-automation-auth/SKILL.md) | Automation Framework YAML plans (`zap.sh -cmd -autorun`), JSON/OAuth2/Browser auth (`YOUR_ZAP_SECRET_CONFIG`) & stats gates |
 | [`zap-active-daemon-triage`](skills/zap-active-daemon-triage/SKILL.md) | Guarded `zap-full-scan.py`, `zapv2` daemon, `--hook` callbacks, & ZAP JSON → `findings.json` + SARIF 2.1.0 |
 
 ### 4. Novel Zero-Day / CVE Research & Specialist Domains (6 Skills)
@@ -109,7 +109,7 @@ Full instructions: [INSTALL.md](INSTALL.md).
 ## Frequently Asked Questions
 
 ### How do I run an OWASP ZAP scan safely with an AI coding agent?
-Start with `zap-baseline-passive` (passive HTTP analysis only) or `zap-api-dast` with `-S` (safe mode) and `-O` (override OpenAPI host to staging/local). Generate a secret-free Automation Framework YAML plan with `python shared/zap_plan_generator.py`, then convert the JSON report using `python shared/zap_to_findings.py` so missing security headers become Hardening Notes instead of false-positive High/Medium alerts.
+Start with `zap-baseline-passive` (passive HTTP analysis only) or `zap-api-dast` with `-S` (safe mode) and `-O` (override OpenAPI host to staging/local). Generate a secret-free Automation Framework YAML plan with `python `zap_plan_generator` helper (on `cross-platform-tools` branch), then convert the JSON report using `python `zap_to_findings` helper (on `cross-platform-tools` branch) so missing security headers become Hardening Notes instead of false-positive High/Medium alerts.
 
 ### How does this skill find new CVEs and previously unknown bugs?
 The `novel-vuln-and-cve-research` skill separates noisy dependency alerts from real risk by checking OSV/NVD/GHSA/CISA KEV/EPSS advisories and tracing upstream patch diffs to live call sites in your repository. To uncover previously unknown bugs, it guides first-principles parser-differential analysis, cross-component assumption audits, custom tested Semgrep variant sweeps, and sandboxed fuzzing (`libFuzzer`, `cargo-fuzz`, Go fuzz, `Hypothesis`).

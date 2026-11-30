@@ -31,16 +31,16 @@ Read the local OpenAPI/Swagger/GraphQL/WSDL file to verify `servers` / base URLs
 ### Substep 2 — Run Safe Passive API Scan First (`-S`)
 ```bash
 # OpenAPI Safe Mode (-S skips active attacks; -O overrides spec target host)
-docker run --rm -v "$(pwd):/zap/wrk/:rw" -t ghcr.io/zaproxy/zaproxy:stable \
+See official OWASP ZAP documentation to run: the official OWASP ZAP image (https://www.zaproxy.org/docs/docker/about/) \
   zap-api-scan.py -t /zap/wrk/openapi.yaml -f openapi -O http://host.docker.internal:8080 -S -J zap-api-safe.json -I
 
 # GraphQL Safe Mode with explicit schema
-docker run --rm -v "$(pwd):/zap/wrk/:rw" -t ghcr.io/zaproxy/zaproxy:stable \
+See official OWASP ZAP documentation to run: the official OWASP ZAP image (https://www.zaproxy.org/docs/docker/about/) \
   zap-api-scan.py -t https://staging-api.example.com/graphql -f graphql --schema /zap/wrk/schema.graphqls -S -J zap-gql.json -I
 ```
 
 ### Substep 3 — Add Bearer / OAuth2 Auth or Automation Plan
-For authenticated APIs (required to reach post-auth 200/4xx handlers instead of 401 gates), generate a YAML plan with [scripts/zap_plan_generator.py](scripts/zap_plan_generator.py) or [assets/zap-api-plan.yaml](assets/zap-api-plan.yaml) and wire `${ZAP_*}` credentials via `zap-automation-auth`.
+For authenticated APIs (required to reach post-auth 200/4xx handlers instead of 401 gates), generate a YAML plan with [zap_plan_generator workflow](zap_plan_generator workflow) or [assets/zap-api-plan.yaml](assets/zap-api-plan.yaml) and wire `YOUR_ZAP_SECRET_CONFIG` credentials via `zap-automation-auth`.
 
 ### Substep 4 — Optional Authorized Active API Scan (`API-Minimal.policy`) & Triage
 Only after explicit user approval on staging/local targets, run active API checks and convert `zap-api.json` via `zap-active-daemon-triage` + `owasp-api-graphql-audit` (note: ZAP cannot detect multi-tenant BOLA on its own without paired owner/non-owner verification!).

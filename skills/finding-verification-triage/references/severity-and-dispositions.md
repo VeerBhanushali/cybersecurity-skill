@@ -17,7 +17,7 @@ Self-XSS, non-sensitive clickjacking, missing CSP/HSTS/cookie flags alone (Harde
 ## 3. Key Classification & CVE Signals
 - **Keys:** Distinguish **Publishable** (`pk_live_`, Supabase `anon`, Firebase web config — rate only if missing RLS/quotas cause abuse), **Restricted** (`rk_`), and **Secret** (`sk_live_`, `service_role`, DB URL).
 - **CVEs:** Check **CISA KEV** (listed → High likelihood) and **EPSS** (`>0.7` High, `0.1–0.7` Medium) while keeping `overall <= impact`.
-- **Unsafe shipped defaults** (`process.env.JWT_SECRET || "changeme"`): Verdict is `confirmed` (with `confidence: "medium"` if prod env is unseen), never `needs_validation`.
+- **Unsafe shipped defaults** (`app runtime configuration.JWT_SECRET || "changeme"`): Verdict is `confirmed` (with `confidence: "medium"` if prod env is unseen), never `needs_validation`.
 
 ## 4. Five Confirmed Finding Dispositions
 - **`Fixed`** — Patched in code/config and verified by re-running the check.

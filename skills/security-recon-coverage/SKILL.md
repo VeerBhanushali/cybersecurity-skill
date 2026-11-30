@@ -43,7 +43,7 @@ Write `architecture.md` (≤ 1,000 words) summarizing principals, boundaries, en
 ### Substep 4 — Seed & Validate `coverage-ledger.json`
 Create one `planned` unit per `surface × boundary × subsystem × attack_class` using lossless RFC 3986 percent-encoded `coverage_id`s ([references/coverage-ledger.schema.json](references/coverage-ledger.schema.json)), sorted lexicographically, and validate:
 ```bash
-python scripts/validate_coverage.py coverage-ledger.json
+python validate_coverage workflow coverage-ledger.json
 ```
 
 ## Output Format

@@ -1,12 +1,13 @@
 {
   "name": "cybersecurity-skill",
   "version": "2.0.0",
-  "description": "AegisSec: Modular 19-skill Cybersecurity Audit & OWASP ZAP DAST suite covering OWASP Top 10:2025, API Top 10:2023, Business Logic, ZAP Automation, Emerging CVEs, Novel Bug/Variant Discovery, AI/MCP, Cloud/CI/CD, and Blue Team/DFIR.",
+  "description": "AegisSec: Modular 19-skill Cybersecurity Audit & OWASP ZAP DAST suite covering OWASP Top 10:2025, API Top 10:2023, Business Logic, ZAP Automation, Emerging CVEs, Novel Bug/Variant Discovery, AI/MCP, Cloud/CI-CD, and Blue Team/DFIR.",
   "author": {
     "name": "Veer Bhanushali",
+    "email": "hello@veerbhanushali.com",
     "url": "https://github.com/VeerBhanushali"
   },
-  "homepage": "https://github.com/VeerBhanushali/cybersecurity-skill",
+  "homepage": "https://aegissec.veerbhanushali.com",
   "repository": "https://github.com/VeerBhanushali/cybersecurity-skill",
   "license": "MIT",
   "keywords": [
@@ -17,31 +18,9 @@
     "sast",
     "sarif",
     "cve-research",
-    "ai-agents",
-    "claude-code-skills",
-    "antigravity-skills"
+    "ai-agents"
   ],
-  "skills": [
-    "./skills/security-start",
-    "./skills/security-recon-coverage",
-    "./skills/security-audit-harness",
-    "./skills/finding-verification-triage",
-    "./skills/owasp-web-audit",
-    "./skills/owasp-api-graphql-audit",
-    "./skills/web-protocol-auth-audit",
-    "./skills/client-side-mobile-ipc-audit",
-    "./skills/business-logic-race-testing",
-    "./skills/zap-baseline-passive",
-    "./skills/zap-api-dast",
-    "./skills/zap-automation-auth",
-    "./skills/zap-active-daemon-triage",
-    "./skills/novel-vuln-and-cve-research",
-    "./skills/ai-llm-mcp-security",
-    "./skills/cloud-containers-cicd-audit",
-    "./skills/secrets-deps-scanner-pipeline",
-    "./skills/native-memory-protocols-dos",
-    "./skills/blue-team-dfir-cti-purple"
-  ],
+  "skills": "./skills",
   "agents": [
     "./agents/finding-verifier.md",
     "./agents/coverage-critic.md"

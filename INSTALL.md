@@ -1,42 +1,16 @@
-# Installation Guide (Antigravity, Claude Code, Cursor, Codex & agentskills.io)
+# Installation Guide
 
-## 1. Antigravity
+## 1. Claude Code Plugin Marketplace (Recommended)
 
-**Workspace-level:** Copy all 19 skills into `.agents/skills/` (or mount the repo under `~/.gemini/config/plugins/cybersecurity-skill/`):
-```bash
-mkdir -p .agents/skills
-cp -r skills/* .agents/skills/
-```
+In Claude Code, run:
+- `/plugin marketplace add VeerBhanushali/cybersecurity-skill`
+- `/plugin install cybersecurity-skill@aegis-sec-skills`
 
-**Global:** Copy into `~/.gemini/config/plugins/cybersecurity-skill/` (or `~/.gemini/config/skills/`).
+Or follow the official Claude Code plugin documentation at https://code.claude.com/docs/en/plugins.
 
-## 2. Claude Code (Marketplace Plugin or Manual)
+## 2. Antigravity, Cursor, Codex & Local Python Utilities
 
-**Plugin Marketplace Install (Recommended):**
-```text
-/plugin marketplace add VeerBhanushali/cybersecurity-skill
-/plugin install cybersecurity-skill@aegis-sec-skills
-```
+The `main` branch ships pure Markdown skills, JSON schemas, and YAML plans so it passes Anthropic's Community Plugin Directory checks with zero restricted script files.
 
-**Project or Global Skills + Read-Only Agents (Manual):**
-```bash
-mkdir -p ~/.claude/skills ~/.claude/agents
-cp -r skills/* ~/.claude/skills/
-cp agents/*.md ~/.claude/agents/
-```
-
-## 3. Cursor
-
-Copy all 19 generated `.mdc` adapters into `.cursor/rules/`:
-```bash
-mkdir -p .cursor/rules
-cp adapters/cursor/*.mdc .cursor/rules/
-```
-
-## 4. OpenAI Codex CLI
-
-Copy `AGENTS.md` and all 19 skills into `~/.codex/skills/` (or use `adapters/codex/*.md`):
-```bash
-mkdir -p ~/.codex/skills
-cp -r skills/* ~/.codex/skills/
-```
+For optional local Python helpers (`zap_to_findings.py`, `validate_repo.py`), Cursor `.mdc` rules, and Codex guides, switch to the companion branch:
+https://github.com/VeerBhanushali/cybersecurity-skill/tree/cross-platform-tools

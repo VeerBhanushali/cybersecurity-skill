@@ -38,7 +38,7 @@ Give each hunter `architecture.md`, its assigned `coverage_id`s, verbatim attack
 ### Substep 3 — Consolidate Results & Re-Validate Ledger
 Parent updates only assigned `coverage_id`s, promotes allowlisted scratch evidence safely (no symlinks/hardlinks/oversized files), deduplicates candidates by root-cause `fingerprint`, and runs:
 ```bash
-python scripts/validate_coverage.py coverage-ledger.json
+python validate_coverage workflow coverage-ledger.json
 ```
 
 ### Substep 4 — Run `coverage-critic` Waves

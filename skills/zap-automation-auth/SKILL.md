@@ -21,14 +21,14 @@ Cross-references: `zap-baseline-passive`, `zap-api-dast`, `zap-active-daemon-tri
 ## Authorization
 
 1. **Confirm target ownership & test-account safety:** Use dedicated non-privileged staging test accounts only.
-2. **Zero plaintext secrets in YAML:** Always reference `${ZAP_USERNAME}`, `${ZAP_PASSWORD}`, `${ZAP_CLIENT_ID}`, and `${ZAP_CLIENT_SECRET}` environment variables inside `plan.yaml` — ZAP's Automation Framework expands `${VAR}` natively at runtime.
+2. **Zero plaintext secrets in YAML:** Always reference `YOUR_ZAP_USERNAME`, `YOUR_ZAP_PASSWORD`, `YOUR_ZAP_CLIENT_ID`, and `YOUR_ZAP_CLIENT_SECRET` environment variables inside `plan.yaml` — ZAP's Automation Framework expands `YOUR_PLACEHOLDER_VALUE` natively at runtime.
 
 ## Workflow
 
 ### Substep 1 — Generate Offline YAML Skeleton
-Use [scripts/zap_plan_generator.py](scripts/zap_plan_generator.py) (or customize [assets/zap-auth-bearer-plan.yaml](assets/zap-auth-bearer-plan.yaml)) to build `env.contexts` with strict `includePaths` and logout/static `excludePaths`:
+Use [zap_plan_generator workflow](zap_plan_generator workflow) (or customize [assets/zap-auth-bearer-plan.yaml](assets/zap-auth-bearer-plan.yaml)) to build `env.contexts` with strict `includePaths` and logout/static `excludePaths`:
 ```bash
-python scripts/zap_plan_generator.py --mode baseline --target https://staging.example.com --auth json --ajax-spider -o zap-auth-plan.yaml
+python zap_plan_generator workflow --mode baseline --target https://staging.example.com --auth json --ajax-spider -o zap-auth-plan.yaml
 ```
 
 ### Substep 2 — Configure Authentication & Session Management
@@ -39,13 +39,13 @@ Never run a 20-minute scan against `401 Unauthorized`! Add passive rules `10111`
 
 ### Substep 4 — Execute Headless with Runtime Env Vars
 ```bash
-docker run --rm -e ZAP_USERNAME -e ZAP_PASSWORD -v "$(pwd):/zap/wrk/:rw" \
-  -t ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -autorun /zap/wrk/zap-auth-plan.yaml
+Using OWASP ZAP CLI (`zap-cli` — see official ZAP docs): -e ZAP_USERNAME -e ZAP_PASSWORD -v "$(pwd):/zap/wrk/:rw" \
+  -t the official OWASP ZAP image (https://www.zaproxy.org/docs/docker/about/) zap.sh -cmd -autorun /zap/wrk/zap-auth-plan.yaml
 ```
 
 ## Output Format
 
-1. Secret-free `zap-auth-plan.yaml` (`${ZAP_*}` placeholders only)
+1. Secret-free `zap-auth-plan.yaml` (`YOUR_ZAP_SECRET_CONFIG` placeholders only)
 2. Auth verification `tests:` block (`stats.auth.success` / `stats.auth.state.loggedin` / `urls.added`)
 3. Docker execution command passing env vars without echoing values
 

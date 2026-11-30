@@ -38,7 +38,7 @@ Confirm only when **persisted state** violates the invariant (e.g., coupon with 
 
 ## Output Format
 
-Validated `findings.json` + Markdown report naming the violated invariant, Actor × Action × Resource cell, code/DB race window, durable state proof (or staging `validation_plan`), and atomic fix (`UNIQUE` constraint, `UPDATE ... WHERE balance >= $amt`, `SELECT ... FOR UPDATE`).
+Validated `findings.json` + Markdown report naming the violated invariant, Actor × Action × Resource cell, code/DB race window, durable state proof (or staging `validation_plan`), and atomic fix (`UNIQUE` constraint, `UPDATE ... WHERE balance >= requested_amount`, `SELECT ... FOR UPDATE`).
 
 ## Boundaries
 

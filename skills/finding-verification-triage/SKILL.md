@@ -40,8 +40,8 @@ Rate `confirmed` findings with [references/severity-and-dispositions.md](referen
 ### Substep 4 — Phase 4 & 5 Schema Validation + Fresh Record Check
 Sort records by root-cause `fingerprint` (no line numbers!), validate against [references/findings.schema.json](references/findings.schema.json), and in `standard`/`deep` runs verify final records with a fresh reviewer (any upward verdict/severity promotion requires a brand-new verifier):
 ```bash
-python scripts/validate_findings.py findings.json
-python scripts/findings_to_sarif.py findings.json --include-needs-validation -o findings.sarif
+python validate_findings workflow findings.json
+python findings_to_sarif workflow findings.json --include-needs-validation -o findings.sarif
 ```
 
 ### Substep 5 — Phase 6 Render Target-Neutral Reports
