@@ -1,0 +1,10 @@
+# OWASP ZAP Rules Configuration Template (-c .zap/rules.tsv)
+# Format: <RuleID>\t<IGNORE|INFO|WARN|FAIL|OUTOFSCOPE>\t[Reason or URL regex]
+10003	IGNORE	# Retire.js — handled by osv-scanner / trivy SCA
+10015	INFO	# Cache-Control header — hardening note unless sensitive response cached
+10020	WARN	# Anti-clickjacking Header Missing
+10021	WARN	# X-Content-Type-Options Header Missing
+10035	WARN	# Strict-Transport-Security Header Not Set
+10038	WARN	# Content Security Policy (CSP) Header Not Set
+10096	INFO	# Timestamp Disclosure
+90033	WARN	# Loosely Scoped Cookie

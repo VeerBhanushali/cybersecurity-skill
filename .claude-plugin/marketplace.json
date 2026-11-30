@@ -12,7 +12,7 @@
   "plugins": [
     {
       "name": "cybersecurity-skill",
-      "source": "./",
+      "source": "./plugins/aegissec",
       "description": "AegisSec: Modular 19-skill Cybersecurity Audit & OWASP ZAP DAST suite covering OWASP Top 10:2025, API Top 10:2023, Business Logic, ZAP Automation, Emerging CVEs, Novel Bug/Variant Discovery, AI/MCP, Cloud/CI/CD, and Blue Team/DFIR.",
       "version": "2.0.0",
       "author": {

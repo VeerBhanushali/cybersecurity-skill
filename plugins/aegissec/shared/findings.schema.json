@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Unified Cybersecurity & ZAP findings.json schema",
+  "description": "Array of finding records sorted by stable root-cause fingerprint. Each record uses one of three verdict shapes: confirmed, needs_validation, or rejected.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["verdict", "fingerprint", "skill", "title", "location", "trace", "evidence", "counterevidence", "confidence"],
+    "properties": {
+      "verdict": { "enum": ["confirmed", "needs_validation", "rejected"] },
+      "fingerprint": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]{2,199}$" },
+      "skill": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+      "title": { "type": "string", "minLength": 1 },
+      "cwe": { "type": "string", "pattern": "^CWE-[0-9]+$" },
+      "owasp_category": { "type": "string" },
+      "location": { "type": "string", "minLength": 1 },
+      "trace": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["kind", "file", "line", "description"],
+          "properties": {
+            "kind": { "enum": ["entrypoint", "propagation", "sink"] },
+            "file": { "type": "string", "minLength": 1 },
+            "line": { "type": "integer", "minimum": 1 },
+            "description": { "type": "string", "minLength": 1 }
+          }
+        }
+      },
+      "evidence": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["file", "line", "description"],
+          "properties": {
+            "file": { "type": "string", "minLength": 1 },
+            "line": { "type": "integer", "minimum": 1 },
+            "description": { "type": "string", "minLength": 1 }
+          }
+        }
+      },
+      "counterevidence": { "type": "string", "minLength": 1 },
+      "confidence": { "enum": ["low", "medium", "high"] },
+      "reproduced": { "type": "boolean" },
+      "severity": {
+        "type": "object",
+        "required": ["likelihood", "impact", "overall"],
+        "properties": {
+          "likelihood": { "enum": ["low", "medium", "high"] },
+          "impact": { "enum": ["low", "medium", "high", "critical"] },
+          "overall": { "enum": ["low", "medium", "high", "critical"] }
+        }
+      },
+      "conditions": { "type": "array", "items": { "type": "string" } },
+      "remediation": { "type": "string" },
+      "disposition": { "enum": ["Fixed", "Deferred", "Accepted Risk", "Mitigated (platform/config)", "Requires major migration"] },
+      "blockers": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+      "validation_plan": { "type": "string", "minLength": 1 },
+      "ruled_out_by": {
+        "type": "object",
+        "required": ["control", "location"],
+        "properties": {
+          "control": { "type": "string", "minLength": 1 },
+          "location": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}
