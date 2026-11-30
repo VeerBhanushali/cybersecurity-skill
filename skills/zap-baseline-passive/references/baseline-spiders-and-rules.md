@@ -1,6 +1,6 @@
-# `zap-baseline.py` Flags, Spider Modes, Rules TSV & CI Gates
+# `ZAP baseline workflow` Flags, Spider Modes, Rules TSV & CI Gates
 
-## 1. Key CLI Flags (`official OWASP ZAP zap-baseline.py`)
+## 1. Key CLI Flags (`official OWASP ZAP ZAP baseline workflow`)
 - `-t <target>`: Full target URL including scheme (`https://...`)
 - `-m <mins>`: Spider duration in minutes (default `1`)
 - `-j`: Enable modern JS spider (`--client-spider` by default; pass `--ajax-spider` for headless browser Ajax spider)

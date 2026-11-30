@@ -7,7 +7,7 @@
         parameters:
           loginPageUrl: "https://staging.example.com/api/login"
           loginRequestUrl: "https://staging.example.com/api/login"
-          loginRequestBody: '{"email":"{%username%}","password":"{%password%}"}'
+          loginRequestBody: '{"email":"YOUR_USERNAME","password":"YOUR_PASSWORD"}'
         verification:
           method: "poll"
           loggedInRegex: "\\Q\"id\":\\E"
@@ -21,8 +21,8 @@
       users:
         - name: "test-user"
           credentials:
-            username: "YOUR_ZAP_USERNAME"
-            password: "YOUR_ZAP_PASSWORD"
+            username: "YOUR_USERNAME"
+            password: "YOUR_PASSWORD"
 ```
 
 ## 2. OAuth2 Grant (`password` or `client_credentials`)
@@ -32,8 +32,8 @@
         parameters:
           grantType: "password"
           tokenEndpoint: "https://auth.staging.example.com/oauth/token"
-          clientId: "YOUR_ZAP_CLIENT_ID"
-          clientSecret: "YOUR_ZAP_CLIENT_SECRET"
+          clientId: "YOUR_CLIENT_ID"
+          clientSecret: "YOUR_API_KEY"
         verification:
           method: "autodetect"
       sessionManagement:

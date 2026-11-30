@@ -42,7 +42,7 @@ Validated `findings.json` + Markdown report mapped to CWE and OWASP MASVS contro
 
 ## Boundaries
 
-- Never treat publishable frontend keys (`pk_live_`, Firebase config) as leaked secrets unless backend restrictions/RLS are missing and cause demonstrable impact.
+- Never treat publishable frontend keys (publishable live client key, Firebase config) as leaked secrets unless backend restrictions/RLS are missing and cause demonstrable impact.
 
 ## References
 

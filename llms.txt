@@ -25,10 +25,10 @@
 - `skills/web-protocol-auth-audit/SKILL.md`: HTTP framing/desync, web cache poisoning, CSRF, JWT, OAuth/OIDC, SAML, MFA/passkeys, and mTLS.
 - `skills/client-side-mobile-ipc-audit/SKILL.md`: DOM XSS, `postMessage`, prototype pollution, OWASP MASVS mobile, Electron, and local IPC.
 - `skills/business-logic-race-testing/SKILL.md`: Domain invariant modeling, state-machine abuse, numeric arbitrage, and TOCTOU race testing.
-- `skills/zap-baseline-passive/SKILL.md`: OWASP ZAP passive `zap-baseline.py`, Client/Ajax SPA spiders, `rules.tsv`, and CI gates.
-- `skills/zap-api-dast/SKILL.md`: OWASP ZAP `zap-api-scan.py` for OpenAPI/Swagger, GraphQL, and SOAP (`-S` safe mode, `-O` host override).
+- `skills/zap-baseline-passive/SKILL.md`: OWASP ZAP passive `ZAP baseline workflow`, Client/Ajax SPA spiders, `rules.tsv`, and CI gates.
+- `skills/zap-api-dast/SKILL.md`: OWASP ZAP `ZAP API workflow` for OpenAPI/Swagger, GraphQL, and SOAP (`-S` safe mode, `-O` host override).
 - `skills/zap-automation-auth/SKILL.md`: OWASP ZAP Automation Framework YAML plans, JSON/OAuth2/Browser auth, and stats verification gates.
-- `skills/zap-active-daemon-triage/SKILL.md`: Guarded `zap-full-scan.py`, `zapv2` daemon API, Docker `--hook` callbacks, and ZAP JSON to `findings.json`/SARIF.
+- `skills/zap-active-daemon-triage/SKILL.md`: Guarded `ZAP active workflow`, `zapv2` daemon API, Docker `--hook` callbacks, and ZAP JSON to `findings.json`/SARIF.
 - `skills/novel-vuln-and-cve-research/SKILL.md`: Emerging CVE call-graph reachability (OSV/NVD/KEV/EPSS) plus novel 0-day bug discovery via parser differentials, tested Semgrep variant rules, and fuzzing.
 - `skills/ai-llm-mcp-security/SKILL.md`: LLM/RAG prompt injection, MCP trust, confused-deputy tools, and offline agent extension/Unicode scanner.
 - `skills/cloud-containers-cicd-audit/SKILL.md`: GitHub Actions pwn-requests/SHA-pinning/OIDC, Docker/K8s, PaaS drift, and Postgres/Supabase RLS.

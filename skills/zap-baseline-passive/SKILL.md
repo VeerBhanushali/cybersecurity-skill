@@ -1,12 +1,12 @@
 ---
 name: zap-baseline-passive
-description: "OWASP ZAP Sub-Skill 1: Run safe passive web baseline scans (zap-baseline.py) using the official OWASP ZAP image (https://www.zaproxy.org/docs/docker/about/), configure traditional, Client, and Ajax spiders for SPAs, tune rules.tsv (IGNORE/INFO/WARN/FAIL), and set up non-destructive CI/CD DAST quality gates. Use when asked to 'run a ZAP baseline scan,' 'passive DAST scan,' 'spider an SPA with ZAP,' 'tune ZAP rules.tsv,' or 'add ZAP baseline to GitHub Actions.' Do not use for OpenAPI/GraphQL API scans (use zap-api-dast) or active attack scans (use zap-active-daemon-triage)."
+description: "OWASP ZAP Sub-Skill 1: Run safe passive web baseline scans (ZAP baseline workflow) using the official OWASP ZAP image (https://www.zaproxy.org/docs/docker/about/), configure traditional, Client, and Ajax spiders for SPAs, tune rules.tsv (IGNORE/INFO/WARN/FAIL), and set up non-destructive CI/CD DAST quality gates. Use when asked to 'run a ZAP baseline scan,' 'passive DAST scan,' 'spider an SPA with ZAP,' 'tune ZAP rules.tsv,' or 'add ZAP baseline to GitHub Actions.' Do not use for OpenAPI/GraphQL API scans (use zap-api-dast) or active attack scans (use zap-active-daemon-triage)."
 allowed-tools: Read, Grep, Glob
 ---
 
 # OWASP ZAP Baseline & Passive Scanning (ZAP Sub-Skill 1)
 
-Runs safe, zero-attack-payload OWASP ZAP passive baseline scans (`zap-baseline.py`) against authorized web applications and SPAs, tunes `.zap/rules.tsv` thresholds, and integrates non-destructive DAST gates into CI/CD.
+Runs safe, zero-attack-payload OWASP ZAP passive baseline scans (`ZAP baseline workflow`) against authorized web applications and SPAs, tunes `.zap/rules.tsv` thresholds, and integrates non-destructive DAST gates into CI/CD.
 
 Cross-references: `zap-api-dast` (OpenAPI/GraphQL/SOAP APIs), `zap-automation-auth` (YAML plans & login contexts), `zap-active-daemon-triage` (active scanning & JSON-to-`findings.json` triage), `owasp-web-audit`.
 
@@ -21,7 +21,7 @@ Cross-references: `zap-api-dast` (OpenAPI/GraphQL/SOAP APIs), `zap-automation-au
 ## Authorization
 
 1. **Confirm exact target ownership:** Only scan hostnames/URLs the user owns and names explicitly (e.g., `http://localhost:3000`, `https://staging.example.com`). Never scan third-party SaaS, shared CDNs, or unowned domains.
-2. **Passive-only guarantee:** `zap-baseline.py` spiders links and passively inspects HTTP traffic without sending attack payloads. Still confirm spider scope (`excludePaths` for `/logout` or state-mutating GET links).
+2. **Passive-only guarantee:** `ZAP baseline workflow` spiders links and passively inspects HTTP traffic without sending attack payloads. Still confirm spider scope (`excludePaths` for `/logout` or state-mutating GET links).
 
 ## Workflow
 
@@ -31,20 +31,13 @@ Pick traditional spider (`-m <mins>`) for server-rendered apps, or add `-j` (`--
 ### Substep 2 — Prepare `.zap/rules.tsv` Overrides
 Start from [assets/rules-template.txt](assets/rules-template.txt) (or generate defaults with `-g rules.tsv`) to set `IGNORE` on duplicate SCA checks (`10003` Retire.js) and `WARN`/`FAIL` per team policy.
 
-### Substep 3 — Preview Plan (`--plan-only`) or Run Passive Container
-Use the official OWASP ZAP image (see https://www.zaproxy.org/docs/docker/about/) image (mounting `/zap/wrk`):
-```bash
-# Dry-run: generate the underlying Automation Framework YAML without scanning
-See official OWASP ZAP documentation to run: the official OWASP ZAP image (https://www.zaproxy.org/docs/docker/about/) \
-  zap-baseline.py -t https://staging.example.com -j -J zap-baseline.json --plan-only
-
-# Execute passive baseline scan (-I keeps WARN alerts from failing CI exit code 2)
-See official OWASP ZAP documentation to run: the official OWASP ZAP image (https://www.zaproxy.org/docs/docker/about/) \
-  zap-baseline.py -t https://staging.example.com -m 2 -j -c .zap/rules.tsv -J zap-baseline.json -r zap-baseline.html -I
-```
+### Substep 3 — Preview Plan (`--plan-only`) or Run Passive Scan
+Follow the official OWASP ZAP packaged scan guide (https://www.zaproxy.org/docs/docker/about/) mounting a local workspace directory:
+- **Dry-run plan generation (`--plan-only`):** Generate the underlying Automation Framework YAML targeting `https://staging.example.com` with `-j` and `-J zap-baseline.json` before sending any traffic.
+- **Execute passive baseline scan:** Bound spider duration with `-m 2`, enable SPA spider (`-j`), pass `-c .zap/rules.txt` overrides, and emit `zap-baseline.json` / `zap-baseline.html` with `-I` so `WARN` alerts do not fail CI exit codes.
 
 ### Substep 4 — Hand Off `zap-baseline.json` for Structured Triage
-Pass `zap-baseline.json` to `zap-active-daemon-triage` (`zap_to_findings.py`) so missing headers/cookie flags become **Hardening Notes** rather than noisy false-positive findings.
+Pass `zap-baseline.json` to `zap-active-daemon-triage` (and the optional `zap_to_findings` helper on the `cross-platform-tools` branch) so missing headers/cookie flags become **Hardening Notes** rather than noisy false-positive findings.
 
 ## Output Format
 
@@ -54,10 +47,10 @@ Pass `zap-baseline.json` to `zap-active-daemon-triage` (`zap_to_findings.py`) so
 
 ## Boundaries
 
-- Never escalate from `zap-baseline.py` to `zap-full-scan.py` without explicit user permission.
+- Never escalate from `ZAP baseline workflow` to `ZAP active workflow` without explicit user permission.
 - Never mount host root or credential directories into `/zap/wrk`.
 
 ## References
 
-- [references/baseline-spiders-and-rules.md](references/baseline-spiders-and-rules.md) — Complete `zap-baseline.py` CLI flags, exit codes, spider modes, and SHA-pinned CI workflow
+- [references/baseline-spiders-and-rules.md](references/baseline-spiders-and-rules.md) — Complete `ZAP baseline workflow` CLI flags, exit codes, spider modes, and SHA-pinned CI workflow
 - [assets/rules-template.txt](assets/rules-template.txt) — Ready-to-use ZAP passive/active rule override template

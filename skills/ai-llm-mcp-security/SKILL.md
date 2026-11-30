@@ -23,12 +23,8 @@ Cross-references: `secrets-deps-scanner-pipeline` (tokens in `.mcp.json`/agent t
 
 ## Workflow
 
-### Substep 1 — Run Offline Extension / Concealment Scanner (For Skills, Rules, Hooks & MCP)
-Run [audit_extensions workflow](audit_extensions workflow) read-only on candidate repos, `.claude/`, `.agents/`, `.cursor/`, or `.mcp.json`:
-```bash
-python audit_extensions workflow <target-dir> --json
-```
-Inspect hits using [references/agent-supply-chain-checks.md](references/agent-supply-chain-checks.md) (invisible/bidi Unicode, HTML-comment directives, anti-inspection commands, `apiKeyHelper`/`ANTHROPIC_BASE_URL` hijacks, unpinned `npx` MCP rug pulls, `WebFetch` + `Bash` exfil pairs) and assign `SAFE` / `CAUTION` / `DO-NOT-INSTALL`.
+### Substep 1 — Run Offline Extension / Concealment Review (For Skills, Rules & MCP)
+Audit candidate repositories, rules, or MCP configurations read-only (optional `audit_extensions` helper lives on the `cross-platform-tools` branch). Inspect findings using [references/agent-supply-chain-checks.md](references/agent-supply-chain-checks.md) (invisible/bidi Unicode, HTML-comment directives, anti-inspection traps, credential-helper hijacks, base-URL proxy redirects, unpinned ephemeral `@latest` MCP rug pulls, and broad shell + web-fetch exfiltration pairs) and assign `SAFE` / `CAUTION` / `DO-NOT-TRUST`.
 
 ### Substep 2 — Map the 4 LLM Product Planes (For AI Applications)
 Draw four maps from source: **Execution Identities**, **Tool Capabilities**, **Writable Context/RAG/Memory Sources**, and **Output Sinks**. Remember: **a system prompt guardrail is never a security boundary.**
@@ -46,7 +42,7 @@ Prompt persuasion alone is not a vulnerability — confirm a deterministic code 
 ## Output Format
 
 - **For AI Apps:** Validated `findings.json` + Markdown trace from untrusted context writer → model/dispatcher → unauthorized sink/authority.
-- **For Agent Extensions:** Per-item inventory table (`type`, `source`, `pin`, `grants/hooks`, `verdict: SAFE | CAUTION | DO-NOT-INSTALL`).
+- **For Agent Extensions:** Per-item inventory table (`type`, `source`, `pin`, `grants/hooks`, `verdict: SAFE | CAUTION | DO-NOT-TRUST`).
 
 ## Boundaries
 

@@ -1,9 +1,9 @@
 # Secrets Classification, CVE Signals & Fleet Patch Sweep
 
 ## 1. Key Authority Classification (Never Rate by Prefix Alone)
-- **Publishable** (`pk_live_`, Firebase web config, Google Maps browser key, Supabase `anon`): Not a finding on its own — rate only if missing restrictions/RLS allow unauthorized billing or data reads/writes.
-- **Restricted** (`rk_`, read-only scoped token): Rate strictly by the scope it unlocks.
-- **Secret** (`sk_live_`, AWS secret access key, Supabase `service_role`, DB connection URI with password): Production write/admin authority is High/Critical. **Rotate live keys BEFORE rewriting git history.**
+- **Publishable** (publishable live client key, Firebase web config, Google Maps browser key, Supabase `anon`): Not a finding on its own — rate only if missing restrictions/RLS allow unauthorized billing or data reads/writes.
+- **Restricted** (scoped restricted token, read-only scoped token): Rate strictly by the scope it unlocks.
+- **Secret** (server secret key, AWS secret access key, Supabase `service_role`, DB connection URI with password): Production write/admin authority is High/Critical. **Rotate live keys BEFORE rewriting git history.**
 
 ## 2. CVE Prioritization Signals (Keep `overall <= impact`)
 - **CISA KEV:** Listed in Known Exploited Vulnerabilities → Likelihood is **High**.

@@ -32,7 +32,7 @@ Follow [references/scanner-pipeline-and-suppressions.md](references/scanner-pipe
 ### Substep 2 — Triage Secrets Carefully (Classify Before Rating)
 Apply [references/secrets-and-dependency-triage.md](references/secrets-and-dependency-triage.md):
 - Scan **full git history** (`gitleaks git`), not just `HEAD`.
-- Distinguish **Publishable** (`pk_live_`, Firebase config, Supabase `anon`) vs. **Restricted** (`rk_`) vs. **Secret** (`sk_live_`, `service_role`, DB URLs).
+- Distinguish **Publishable** (publishable live client key, Firebase config, Supabase `anon`) vs. **Restricted** (scoped restricted token) vs. **Secret** (server secret key, `service_role`, DB URLs).
 - **Rotate verified live secrets BEFORE rewriting git history** (rewriting first leaves active keys in clones/forks).
 
 ### Substep 3 — Assess Dependency Reachability, KEV/EPSS & Safe Upgrades

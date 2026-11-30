@@ -15,7 +15,7 @@ Rate `likelihood` (`low` | `medium` | `high`) and `impact` (`low` | `medium` | `
 Self-XSS, non-sensitive clickjacking, missing CSP/HSTS/cookie flags alone (Hardening Notes), standalone open redirect, issues requiring existing admin/shell access, verbose banners without secret leak.
 
 ## 3. Key Classification & CVE Signals
-- **Keys:** Distinguish **Publishable** (`pk_live_`, Supabase `anon`, Firebase web config — rate only if missing RLS/quotas cause abuse), **Restricted** (`rk_`), and **Secret** (`sk_live_`, `service_role`, DB URL).
+- **Keys:** Distinguish **Publishable** (publishable live client key, Supabase `anon`, Firebase web config — rate only if missing RLS/quotas cause abuse), **Restricted** (scoped restricted token), and **Secret** (server secret key, `service_role`, DB URL).
 - **CVEs:** Check **CISA KEV** (listed → High likelihood) and **EPSS** (`>0.7` High, `0.1–0.7` Medium) while keeping `overall <= impact`.
 - **Unsafe shipped defaults** (`app runtime configuration.JWT_SECRET || "changeme"`): Verdict is `confirmed` (with `confidence: "medium"` if prod env is unseen), never `needs_validation`.
 

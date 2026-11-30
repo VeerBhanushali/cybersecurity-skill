@@ -13,7 +13,7 @@ env:
         parameters:
           loginPageUrl: "https://staging.example.com/api/login"
           loginRequestUrl: "https://staging.example.com/api/login"
-          loginRequestBody: '{"email":"{%username%}","password":"{%password%}"}'
+          loginRequestBody: '{"email":"YOUR_USERNAME","password":"YOUR_PASSWORD"}'
         verification:
           method: "autodetect"
       sessionManagement:
@@ -23,8 +23,8 @@ env:
       users:
         - name: "test-user"
           credentials:
-            username: "YOUR_ZAP_USERNAME"
-            password: "YOUR_ZAP_PASSWORD"
+            username: "YOUR_USERNAME"
+            password: "YOUR_PASSWORD"
   parameters:
     failOnError: true
     failOnWarning: false
